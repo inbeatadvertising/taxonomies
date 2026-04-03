@@ -6,168 +6,169 @@
 <title>Taxonomy Builder</title>
 <style>
   :root {
-    --bg: #ffffff; --bg2: #f5f5f3; --bg3: #ececea;
-    --border: rgba(0,0,0,0.12); --border2: rgba(0,0,0,0.22);
-    --text: #1a1a18; --text2: #6b6b68; --text3: #9b9b97;
-    --green: #0f6e56; --green-bg: #e1f5ee;
-    --red: #a32d2d; --red-bg: #fcebeb;
-    --blue: #185fa5; --blue-bg: #e6f1fb;
-    --amber: #854f0b; --amber-bg: #faeeda;
-    --purple: #534ab7; --purple-bg: #eeedfe;
-    --teal: #0f6e56; --teal-bg: #e1f5ee;
-    --radius: 8px; --radius-lg: 12px;
-    --mono: 'Courier New', monospace;
+    --bg:#ffffff; --bg2:#f5f5f3; --bg3:#ececea;
+    --border:rgba(0,0,0,0.12); --border2:rgba(0,0,0,0.22);
+    --text:#1a1a18; --text2:#6b6b68; --text3:#9b9b97;
+    --green:#0f6e56; --green-bg:#e1f5ee; --green-border:#9fe1cb;
+    --red:#a32d2d; --red-bg:#fcebeb;
+    --amber:#854f0b; --amber-bg:#faeeda; --amber-border:#fac775;
+    --blue:#185fa5; --blue-bg:#e6f1fb; --blue-mid:#b5d4f4;
+    --purple:#534ab7; --purple-bg:#eeedfe; --purple-mid:#cecbf6;
+    --teal:#085041; --teal-bg:#e1f5ee; --teal-mid:#5dcaa5;
+    --coral:#993c1d; --coral-bg:#faece7; --coral-mid:#f0997b;
+    --radius:8px; --radius-lg:12px;
+    --mono:'Courier New',monospace;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1e1e1c; --bg2: #2a2a28; --bg3: #333331;
-      --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.2);
-      --text: #f0f0ee; --text2: #a0a09c; --text3: #6b6b68;
-      --green: #5dcaa5; --green-bg: #04342c;
-      --red: #f09595; --red-bg: #501313;
-      --blue: #85b7eb; --blue-bg: #042c53;
-      --amber: #ef9f27; --amber-bg: #412402;
-      --purple: #afa9ec; --purple-bg: #26215c;
-      --teal: #5dcaa5; --teal-bg: #04342c;
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#1e1e1c; --bg2:#2a2a28; --bg3:#333331;
+      --border:rgba(255,255,255,0.1); --border2:rgba(255,255,255,0.2);
+      --text:#f0f0ee; --text2:#a0a09c; --text3:#6b6b68;
+      --green:#5dcaa5; --green-bg:#04342c; --green-border:#085041;
+      --red:#f09595; --red-bg:#501313;
+      --amber:#ef9f27; --amber-bg:#412402; --amber-border:#633806;
+      --blue:#85b7eb; --blue-bg:#042c53; --blue-mid:#0c447c;
+      --purple:#afa9ec; --purple-bg:#26215c; --purple-mid:#3c3489;
+      --teal:#5dcaa5; --teal-bg:#04342c; --teal-mid:#085041;
+      --coral:#f0997b; --coral-bg:#4a1b0c; --coral-mid:#712b13;
     }
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; color: var(--text); background: var(--bg2); min-height: 100vh; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;color:var(--text);background:var(--bg2);min-height:100vh;}
 
-  .header { background: var(--bg); border-bottom: 0.5px solid var(--border); padding: 0 24px; display: flex; align-items: center; height: 52px; gap: 16px; position: sticky; top: 0; z-index: 100; }
-  .header h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; flex: 1; }
-  .header .agency { font-size: 11px; color: var(--text2); }
-  .tab-row { display: flex; gap: 3px; background: var(--bg2); border-radius: var(--radius); padding: 3px; }
-  .tab { padding: 5px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 500; color: var(--text2); border: none; background: none; font-family: inherit; transition: all .15s; }
-  .tab.active { background: var(--bg); color: var(--text); border: 0.5px solid var(--border); }
+  /* ── HEADER ── */
+  .header{background:var(--bg);border-bottom:0.5px solid var(--border);padding:0 24px;display:flex;align-items:center;height:52px;gap:16px;position:sticky;top:0;z-index:100;}
+  .header h1{font-size:15px;font-weight:600;letter-spacing:-0.01em;flex:1;}
+  .header .agency{font-size:11px;color:var(--text2);}
+  .tab-row{display:flex;gap:3px;background:var(--bg2);border-radius:var(--radius);padding:3px;}
+  .tab{padding:5px 14px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:500;color:var(--text2);border:none;background:none;font-family:inherit;transition:all .15s;}
+  .tab.active{background:var(--bg);color:var(--text);border:0.5px solid var(--border);}
 
-  .main { max-width: 1100px; margin: 0 auto; padding: 20px 24px; }
+  /* ── LAYOUT ── */
+  .main{max-width:1100px;margin:0 auto;padding:20px 24px;}
+  .grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:start;}
+  .panel{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+  .panel-hd{padding:8px 14px;border-bottom:0.5px solid var(--border);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);}
 
-  .stats-row { display: flex; gap: 10px; margin-bottom: 16px; }
-  .stat { flex: 1; background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
-  .stat .n { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
-  .stat .l { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  /* ── ACCOUNTS ── */
+  .acc-search{padding:7px 10px;border-bottom:0.5px solid var(--border);}
+  .acc-search input{width:100%;padding:5px 9px;font-size:12px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg2);color:var(--text);font-family:inherit;}
+  .acc-search input:focus{outline:none;border-color:var(--blue);}
+  .acc-list{max-height:560px;overflow-y:auto;}
+  .acc-item{padding:6px 14px;cursor:pointer;display:flex;align-items:center;gap:7px;border-bottom:0.5px solid var(--border);transition:background .1s;}
+  .acc-item:last-child{border-bottom:none;}
+  .acc-item:hover{background:var(--bg2);}
+  .acc-item.active{background:var(--blue-bg);color:var(--blue);}
+  .acc-code{font-size:10px;font-family:var(--mono);opacity:.6;margin-left:auto;}
 
-  .grid { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 14px; }
-  .panel { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
-  .panel-hd { padding: 8px 14px; border-bottom: 0.5px solid var(--border); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); }
+  /* ── SCHEMA TOGGLE ── */
+  .schema-toggle{display:flex;border-bottom:0.5px solid var(--border);}
+  .schema-btn{flex:1;padding:11px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:none;font-family:inherit;color:var(--text2);transition:all .15s;border-bottom:2px solid transparent;}
+  .schema-btn:not(:last-child){border-right:0.5px solid var(--border);}
+  .schema-btn.active-creative{background:var(--coral-bg);color:var(--coral);border-bottom-color:var(--coral);}
+  .schema-btn.active-media{background:var(--blue-bg);color:var(--blue);border-bottom-color:var(--blue);}
 
-  .acc-search { padding: 7px 10px; border-bottom: 0.5px solid var(--border); }
-  .acc-search input { width: 100%; padding: 5px 9px; font-size: 12px; border: 0.5px solid var(--border2); border-radius: var(--radius); background: var(--bg2); color: var(--text); font-family: inherit; }
-  .acc-search input:focus { outline: none; border-color: var(--blue); }
-  .acc-list { max-height: 520px; overflow-y: auto; }
-  .acc-item { padding: 6px 14px; cursor: pointer; display: flex; align-items: center; gap: 7px; border-bottom: 0.5px solid var(--border); transition: background .1s; }
-  .acc-item:last-child { border-bottom: none; }
-  .acc-item:hover { background: var(--bg2); }
-  .acc-item.active { background: var(--blue-bg); color: var(--blue); }
-  .acc-code { font-size: 10px; font-family: var(--mono); opacity: .6; margin-left: auto; }
+  /* side stripes */
+  #schema-creative .form-area{border-left:3px solid var(--coral-mid);}
+  #level-campaign.form-area{border-left:3px solid var(--blue-mid);}
+  #level-adset.form-area{border-left:3px solid var(--purple-mid);}
+  #level-ad.form-area{border-left:3px solid var(--teal-mid);}
 
-  /* SCHEMA TABS */
-  .schema-toggle { display: flex; border-bottom: 0.5px solid var(--border); }
-  .schema-btn { flex: 1; padding: 9px; font-size: 12px; font-weight: 500; cursor: pointer; border: none; background: none; font-family: inherit; color: var(--text2); transition: all .15s; }
-  .schema-btn.active { background: var(--bg2); color: var(--text); }
-  .schema-btn:not(:last-child) { border-right: 0.5px solid var(--border); }
+  /* ── LEVEL BAR ── */
+  .level-bar{display:flex;gap:6px;padding:10px 16px;border-bottom:0.5px solid var(--border);background:var(--bg2);}
+  .level-lbl{font-size:11px;color:var(--text2);font-weight:500;align-self:center;margin-right:4px;}
+  .level-btn{padding:5px 13px;font-size:11px;font-weight:600;border-radius:999px;cursor:pointer;border:0.5px solid var(--border2);background:var(--bg);color:var(--text2);font-family:inherit;transition:all .15s;}
+  .level-btn.active-campaign{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-mid);}
+  .level-btn.active-adset{background:var(--purple-bg);color:var(--purple);border-color:var(--purple-mid);}
+  .level-btn.active-ad{background:var(--teal-bg);color:var(--teal);border-color:var(--teal-mid);}
 
-  /* MEDIA LEVEL SELECTOR */
-  .level-bar { display: flex; gap: 6px; padding: 10px 16px; border-bottom: 0.5px solid var(--border); background: var(--bg2); }
-  .level-lbl { font-size: 11px; color: var(--text2); font-weight: 500; align-self: center; margin-right: 4px; }
-  .level-btn { padding: 4px 12px; font-size: 11px; font-weight: 500; border-radius: 999px; cursor: pointer; border: 0.5px solid var(--border2); background: var(--bg); color: var(--text2); font-family: inherit; transition: all .15s; }
-  .level-btn.active-campaign { background: var(--blue-bg); color: var(--blue); border-color: var(--blue); }
-  .level-btn.active-adset { background: var(--purple-bg); color: var(--purple); border-color: var(--purple); }
-  .level-btn.active-ad { background: var(--teal-bg); color: var(--teal); border-color: var(--teal); }
+  /* ── FORM ── */
+  .form-area{padding:16px;}
+  .prev-lbl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:5px;}
+  .preview-wrap{position:relative;margin-bottom:8px;}
+  .preview{font-family:var(--mono);font-size:12px;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:9px 60px 9px 12px;min-height:38px;word-break:break-all;line-height:1.6;color:var(--text2);transition:border-color .2s,color .2s;}
+  .preview.valid{border-color:var(--green);color:var(--green);font-weight:500;}
 
-  /* FORM */
-  .form-area { padding: 16px; }
-  .prev-lbl { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); margin-bottom: 5px; }
-  .preview-wrap { position: relative; margin-bottom: 14px; }
-  .preview { font-family: var(--mono); font-size: 12px; background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 9px 42px 9px 12px; min-height: 38px; word-break: break-all; line-height: 1.6; color: var(--text2); transition: border-color .2s, color .2s; }
-  .preview.valid { border-color: var(--green); color: var(--green); font-weight: 500; }
-  .copy-btn { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); padding: 4px 9px; font-size: 11px; font-weight: 500; border-radius: 6px; cursor: pointer; border: 0.5px solid var(--border2); background: var(--bg); color: var(--text2); font-family: inherit; transition: all .15s; white-space: nowrap; }
-  .copy-btn:hover { background: var(--bg3); color: var(--text); }
-  .copy-btn.copied { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+  /* ── MISSING PILLS ── */
+  .missing-bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;min-height:22px;}
+  .missing-pill{font-size:10px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--amber-bg);color:var(--amber);border:0.5px solid var(--amber-border);transition:all .2s;}
+  .missing-pill.done{background:var(--green-bg);color:var(--green);border-color:var(--green-border);}
 
-  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .field-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-  .field { display: flex; flex-direction: column; gap: 3px; }
-  .field label { font-size: 11px; font-weight: 500; color: var(--text2); }
-  .field select, .field input { width: 100%; padding: 7px 10px; font-size: 12px; border: 0.5px solid var(--border2); border-radius: var(--radius); background: var(--bg); color: var(--text); font-family: inherit; }
-  .field input { font-family: var(--mono); }
-  .field select:focus, .field input:focus { outline: none; border-color: var(--blue); }
-  .field-hint { font-size: 10px; color: var(--text3); }
-  .field-error { font-size: 10px; color: var(--red); min-height: 14px; }
+  .copy-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);padding:4px 9px;font-size:11px;font-weight:500;border-radius:6px;cursor:pointer;border:0.5px solid var(--border2);background:var(--bg);color:var(--text2);font-family:inherit;transition:all .15s;white-space:nowrap;}
+  .copy-btn:hover{background:var(--bg3);}
+  .copy-btn.copied{background:var(--green-bg);color:var(--green);border-color:var(--green);}
 
-  .btn-row { display: flex; gap: 8px; margin-top: 14px; align-items: center; }
-  .btn { padding: 7px 14px; font-size: 12px; border-radius: var(--radius); cursor: pointer; border: 0.5px solid var(--border2); background: var(--bg); color: var(--text); font-family: inherit; font-weight: 500; transition: all .15s; }
-  .btn:hover { background: var(--bg2); }
-  .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .btn-primary:hover { opacity: .85; }
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .field{display:flex;flex-direction:column;gap:3px;}
+  .field label{font-size:11px;font-weight:500;color:var(--text2);}
+  .field select,.field input{width:100%;padding:7px 10px;font-size:12px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-family:inherit;}
+  .field input{font-family:var(--mono);}
+  .field select:focus,.field input:focus{outline:none;border-color:var(--blue);}
+  .field-hint{font-size:10px;color:var(--text3);}
+  .field-error{font-size:10px;color:var(--red);min-height:14px;}
 
-  /* REPO */
-  .repo-area { border-top: 0.5px solid var(--border); padding: 12px 14px; }
-  .repo-hd { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; }
-  .entry-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 0.5px solid var(--border); }
-  .entry-row:last-child { border-bottom: none; }
-  .entry-str { font-family: var(--mono); font-size: 11px; flex: 1; word-break: break-all; }
-  .entry-copy { padding: 2px 8px; font-size: 10px; font-weight: 500; border-radius: 5px; cursor: pointer; border: 0.5px solid var(--border2); background: var(--bg); color: var(--text2); font-family: inherit; flex-shrink: 0; transition: all .15s; }
-  .entry-copy:hover { background: var(--bg2); }
-  .entry-copy.copied { background: var(--green-bg); color: var(--green); border-color: var(--green); }
-  .badge { font-size: 10px; padding: 2px 7px; border-radius: 999px; white-space: nowrap; font-weight: 500; }
-  .badge-creative { background: var(--blue-bg); color: var(--blue); }
-  .badge-campaign { background: var(--blue-bg); color: var(--blue); }
-  .badge-adset { background: var(--purple-bg); color: var(--purple); }
-  .badge-ad { background: var(--teal-bg); color: var(--teal); }
-  .badge-ok { background: var(--green-bg); color: var(--green); }
-  .badge-pending { background: var(--bg2); color: var(--text2); }
+  .btn-row{display:flex;gap:8px;margin-top:14px;}
+  .btn{padding:7px 14px;font-size:12px;border-radius:var(--radius);cursor:pointer;border:0.5px solid var(--border2);background:var(--bg);color:var(--text);font-family:inherit;font-weight:500;transition:all .15s;}
+  .btn:hover{background:var(--bg2);}
+  .btn-primary{background:var(--text);color:var(--bg);border-color:var(--text);}
+  .btn-primary:hover{opacity:.85;}
 
-  /* SHEETS BAR */
-  .sheets-bar { display: flex; gap: 10px; align-items: center; padding: 9px 14px; border-top: 0.5px solid var(--border); background: var(--bg2); flex-wrap: wrap; }
-  .sheets-info { font-size: 11px; color: var(--text2); flex: 1; }
-  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text3); flex-shrink: 0; transition: background .3s; }
-  .sync-dot.ok { background: var(--green); }
-  .sync-dot.err { background: var(--red); }
-  .sync-dot.syncing { background: var(--amber); animation: pulse 1s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-  .sync-label { font-size: 11px; color: var(--text2); }
+  /* ── LOG ── */
+  .log-wrap{margin-top:20px;}
+  .log-panel{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+  .log-hd{padding:10px 16px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:10px;}
+  .log-hd-title{font-size:13px;font-weight:600;flex:1;}
+  .log-hd-count{font-size:11px;color:var(--text2);}
+  .log-clear{font-size:11px;padding:4px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:none;color:var(--text2);cursor:pointer;font-family:inherit;transition:all .15s;}
+  .log-clear:hover{background:var(--red-bg);color:var(--red);border-color:var(--red);}
+  .log-copy-all{font-size:11px;padding:4px 10px;border-radius:var(--radius);border:0.5px solid var(--border2);background:none;color:var(--text2);cursor:pointer;font-family:inherit;transition:all .15s;}
+  .log-copy-all:hover{background:var(--green-bg);color:var(--green);border-color:var(--green);}
+  .log-copy-all.copied{background:var(--green-bg);color:var(--green);border-color:var(--green);}
+  .log-empty{padding:20px 16px;font-size:12px;color:var(--text3);font-style:italic;text-align:center;}
+  .log-entry{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:0.5px solid var(--border);animation:fadeIn .2s ease;}
+  .log-entry:last-child{border-bottom:none;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+  .log-num{font-size:11px;color:var(--text3);font-family:var(--mono);min-width:24px;}
+  .log-tax{font-family:var(--mono);font-size:12px;flex:1;word-break:break-all;color:var(--text);}
+  .log-badge{font-size:10px;padding:2px 7px;border-radius:999px;white-space:nowrap;font-weight:500;flex-shrink:0;}
+  .log-badge.creative{background:var(--coral-bg);color:var(--coral);}
+  .log-badge.campaign{background:var(--blue-bg);color:var(--blue);}
+  .log-badge.adset{background:var(--purple-bg);color:var(--purple);}
+  .log-badge.ad{background:var(--teal-bg);color:var(--teal);}
+  .log-time{font-size:10px;color:var(--text3);white-space:nowrap;flex-shrink:0;}
+  .log-copy{padding:3px 9px;font-size:10px;font-weight:500;border-radius:5px;cursor:pointer;border:0.5px solid var(--border2);background:var(--bg);color:var(--text2);font-family:inherit;flex-shrink:0;transition:all .15s;}
+  .log-copy:hover{background:var(--bg2);}
+  .log-copy.copied{background:var(--green-bg);color:var(--green);border-color:var(--green);}
+  .log-del{padding:3px 7px;font-size:12px;border-radius:5px;cursor:pointer;border:0.5px solid transparent;background:none;color:var(--text3);font-family:inherit;transition:all .15s;line-height:1;}
+  .log-del:hover{background:var(--red-bg);color:var(--red);border-color:var(--red);}
 
-  /* AUTH NOTE */
-  .auth-note { margin: 0 14px 12px; padding: 12px 14px; background: var(--amber-bg); border: 0.5px solid var(--amber); border-radius: var(--radius); font-size: 11px; color: var(--amber); line-height: 1.7; }
-  .auth-note strong { font-weight: 600; display: block; margin-bottom: 4px; }
-  .auth-note ol { padding-left: 16px; margin: 6px 0; }
-  .auth-note input { width: 100%; margin-top: 8px; padding: 6px 9px; font-size: 11px; border: 0.5px solid var(--amber); border-radius: var(--radius); background: var(--bg); color: var(--text); font-family: var(--mono); }
-  .auth-note input:focus { outline: none; }
+  /* ── ADMIN ── */
+  .admin-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;}
+  .dim-item{padding:8px 14px;cursor:pointer;font-size:12px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:6px;transition:background .1s;}
+  .dim-item:last-child{border-bottom:none;}
+  .dim-item:hover{background:var(--bg2);}
+  .dim-item.active{background:var(--bg2);font-weight:600;}
+  .dim-schema{font-size:10px;margin-left:auto;color:var(--text3);}
+  .admin-content{padding:16px;}
+  .codes-grid{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;min-height:40px;max-height:220px;overflow-y:auto;}
+  .code-chip{display:flex;align-items:center;gap:5px;padding:4px 10px;background:var(--bg2);border:0.5px solid var(--border2);border-radius:999px;font-size:12px;}
+  .code-chip .chip-code{font-family:var(--mono);font-weight:600;font-size:11px;}
+  .code-chip .chip-label{color:var(--text2);font-size:11px;}
+  .code-chip button{border:none;background:none;cursor:pointer;color:var(--text3);font-size:15px;line-height:1;padding:0;transition:color .15s;}
+  .code-chip button:hover{color:var(--red);}
+  .add-code-row{display:flex;gap:8px;}
+  .add-code-row input{padding:7px 10px;font-size:12px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-family:var(--mono);}
+  .add-code-row input:focus{outline:none;border-color:var(--blue);}
+  .empty-state{font-size:12px;color:var(--text3);font-style:italic;}
 
-  /* ADMIN */
-  .admin-grid { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 14px; }
-  .dim-item { padding: 8px 14px; cursor: pointer; font-size: 12px; border-bottom: 0.5px solid var(--border); display: flex; align-items: center; gap: 6px; transition: background .1s; }
-  .dim-item:last-child { border-bottom: none; }
-  .dim-item:hover { background: var(--bg2); }
-  .dim-item.active { background: var(--bg2); font-weight: 600; }
-  .dim-schema { font-size: 10px; margin-left: auto; color: var(--text3); }
-  .admin-content { padding: 16px; }
-  .codes-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; min-height: 40px; max-height: 220px; overflow-y: auto; }
-  .code-chip { display: flex; align-items: center; gap: 5px; padding: 4px 10px; background: var(--bg2); border: 0.5px solid var(--border2); border-radius: 999px; font-size: 12px; }
-  .code-chip .chip-code { font-family: var(--mono); font-weight: 600; font-size: 11px; }
-  .code-chip .chip-label { color: var(--text2); font-size: 11px; }
-  .code-chip button { border: none; background: none; cursor: pointer; color: var(--text3); font-size: 15px; line-height: 1; padding: 0; transition: color .15s; }
-  .code-chip button:hover { color: var(--red); }
-  .add-code-row { display: flex; gap: 8px; }
-  .add-code-row input { padding: 7px 10px; font-size: 12px; border: 0.5px solid var(--border2); border-radius: var(--radius); background: var(--bg); color: var(--text); font-family: var(--mono); }
-  .add-code-row input:focus { outline: none; border-color: var(--blue); }
-  .empty-state { font-size: 12px; color: var(--text3); font-style: italic; }
+  .view{display:none;}.view.active{display:block;}
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--text);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:12px;font-weight:500;z-index:999;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap;}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
-  .view { display: none; }
-  .view.active { display: block; }
-
-  #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(10px); background: var(--text); color: var(--bg); padding: 9px 18px; border-radius: 999px; font-size: 12px; font-weight: 500; z-index: 999; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
-  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  @media (max-width: 680px) {
-    .grid, .admin-grid { grid-template-columns: 1fr; }
-    .stats-row { flex-wrap: wrap; }
-    .stat { min-width: calc(50% - 5px); }
-    .main { padding: 12px 14px; }
-    .header { padding: 0 14px; }
-    .field-grid-3 { grid-template-columns: 1fr 1fr; }
+  @media(max-width:680px){
+    .grid,.admin-grid{grid-template-columns:1fr;}
+    .main{padding:12px 14px;}
+    .header{padding:0 14px;}
   }
 </style>
 </head>
@@ -186,23 +187,19 @@
 
   <!-- BUILDER -->
   <div class="view active" id="view-builder">
-    <div class="stats-row">
-      <div class="stat"><div class="n" id="s-total">0</div><div class="l">Total entries</div></div>
-      <div class="stat"><div class="n" id="s-creative">0</div><div class="l">Creative</div></div>
-      <div class="stat"><div class="n" id="s-media">0</div><div class="l">Paid media</div></div>
-      <div class="stat"><div class="n" id="s-synced">0</div><div class="l">Synced to sheet</div></div>
-    </div>
-
     <div class="grid">
+
+      <!-- ACCOUNTS -->
       <div class="panel">
         <div class="panel-hd">Account</div>
         <div class="acc-search"><input type="text" id="acc-search" placeholder="Search accounts…" oninput="filterAccounts(this.value)" /></div>
         <div class="acc-list" id="acc-list"></div>
       </div>
 
+      <!-- FORM PANEL -->
       <div class="panel">
         <div class="schema-toggle">
-          <button class="schema-btn active" id="btn-creative" onclick="switchSchema('creative')">Creative assets</button>
+          <button class="schema-btn active-creative" id="btn-creative" onclick="switchSchema('creative')">Creative assets</button>
           <button class="schema-btn" id="btn-media" onclick="switchSchema('media')">Paid media</button>
         </div>
 
@@ -214,6 +211,7 @@
               <div class="preview" id="prev-creative">— select an account and fill the fields —</div>
               <button class="copy-btn" id="copy-creative" onclick="copyTax('creative')">Copy</button>
             </div>
+            <div class="missing-bar" id="missing-creative"></div>
             <div class="field-grid">
               <div class="field">
                 <label>SOW name</label>
@@ -252,12 +250,12 @@
               <div class="field">
                 <label>Creative details</label>
                 <input type="text" id="c-details" placeholder="e.g. hook-price" oninput="sanitizeLower(this);updatePrev('creative')" autocomplete="off" />
-                <div class="field-hint">lowercase · no spaces · use - between words</div>
+                <div class="field-hint">lowercase · use - between words</div>
                 <div class="field-error" id="err-details"></div>
               </div>
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" onclick="addEntry('creative')">Add + sync to sheet</button>
+              <button class="btn btn-primary" onclick="addEntry('creative')">Add to log</button>
               <button class="btn" onclick="clearForm('creative')">Clear</button>
             </div>
           </div>
@@ -272,13 +270,14 @@
             <button class="level-btn" id="lvl-ad" onclick="switchLevel('ad')">Ad name</button>
           </div>
 
-          <!-- CAMPAIGN NAME: account · stage · optimization · country · tactic · campaign-name -->
+          <!-- CAMPAIGN -->
           <div id="level-campaign" class="form-area">
             <div class="prev-lbl">Preview — campaign name</div>
             <div class="preview-wrap">
               <div class="preview" id="prev-campaign">— select an account and fill the fields —</div>
               <button class="copy-btn" id="copy-campaign" onclick="copyTax('campaign')">Copy</button>
             </div>
+            <div class="missing-bar" id="missing-campaign"></div>
             <div class="field-grid">
               <div class="field">
                 <label>Stage</label>
@@ -302,8 +301,8 @@
               </div>
               <div class="field">
                 <label>Country (Alpha-3)</label>
-                <input type="text" id="camp-country" placeholder="e.g. usa, gbr, can" maxlength="3" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
-                <div class="field-hint">3-letter ISO code · lowercase</div>
+                <input type="text" id="camp-country" placeholder="e.g. usa" maxlength="3" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
+                <div class="field-hint">3-letter ISO · lowercase</div>
               </div>
               <div class="field">
                 <label>Tactic</label>
@@ -313,25 +312,26 @@
                   <option value="retargeting">Retargeting</option>
                 </select>
               </div>
-              <div class="field" style="grid-column: span 2;">
+              <div class="field" style="grid-column:span 2;">
                 <label>Campaign name</label>
                 <input type="text" id="camp-name" placeholder="e.g. summersale2025" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
                 <div class="field-hint">lowercase · no spaces</div>
               </div>
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" onclick="addEntry('campaign')">Add + sync to sheet</button>
+              <button class="btn btn-primary" onclick="addEntry('campaign')">Add to log</button>
               <button class="btn" onclick="clearMediaForm()">Clear</button>
             </div>
           </div>
 
-          <!-- AD SET NAME: account · event · audience-category · audience-detail · content-naming -->
+          <!-- AD SET -->
           <div id="level-adset" class="form-area" style="display:none">
             <div class="prev-lbl">Preview — ad set name</div>
             <div class="preview-wrap">
               <div class="preview" id="prev-adset">— select an account and fill the fields —</div>
               <button class="copy-btn" id="copy-adset" onclick="copyTax('adset')">Copy</button>
             </div>
+            <div class="missing-bar" id="missing-adset"></div>
             <div class="field-grid">
               <div class="field">
                 <label>Event</label>
@@ -360,18 +360,19 @@
               </div>
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" onclick="addEntry('adset')">Add + sync to sheet</button>
+              <button class="btn btn-primary" onclick="addEntry('adset')">Add to log</button>
               <button class="btn" onclick="clearMediaForm()">Clear</button>
             </div>
           </div>
 
-          <!-- AD NAME: account · product-category · asset-type · post-type · handle-name · promo · frame-naming -->
+          <!-- AD NAME -->
           <div id="level-ad" class="form-area" style="display:none">
             <div class="prev-lbl">Preview — ad name</div>
             <div class="preview-wrap">
               <div class="preview" id="prev-ad">— select an account and fill the fields —</div>
               <button class="copy-btn" id="copy-ad" onclick="copyTax('ad')">Copy</button>
             </div>
+            <div class="missing-bar" id="missing-ad"></div>
             <div class="field-grid">
               <div class="field">
                 <label>Product category</label>
@@ -415,36 +416,24 @@
               </div>
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" onclick="addEntry('ad')">Add + sync to sheet</button>
+              <button class="btn btn-primary" onclick="addEntry('ad')">Add to log</button>
               <button class="btn" onclick="clearMediaForm()">Clear</button>
             </div>
           </div>
         </div>
+      </div>
+    </div>
 
-        <!-- AUTH NOTE -->
-        <div id="auth-note" style="display:none" class="auth-note">
-          <strong>One-time Google Sheets setup needed</strong>
-          To auto-deliver entries to your sheet:
-          <ol>
-            <li>Open your Google Sheet → <strong>Extensions → Apps Script</strong></li>
-            <li>Paste the receiver script → <strong>Deploy → New deployment → Web App</strong></li>
-            <li>Set access to <strong>Anyone</strong> → Deploy → copy the URL</li>
-            <li>Paste it below — all pending entries will sync instantly</li>
-          </ol>
-          <input type="text" id="apps-script-url" placeholder="Paste Apps Script Web App URL here…" oninput="setAppsScriptUrl(this.value)" />
+    <!-- ── LOG ── -->
+    <div class="log-wrap">
+      <div class="log-panel">
+        <div class="log-hd">
+          <span class="log-hd-title">Taxonomy log</span>
+          <span class="log-hd-count" id="log-count">0 entries</span>
+          <button class="log-copy-all" onclick="copyAll()">Copy all</button>
+          <button class="log-clear" onclick="clearLog()">Clear log</button>
         </div>
-
-        <!-- REPO -->
-        <div class="repo-area">
-          <div class="repo-hd">Session repository <span id="repo-count" style="font-weight:400;text-transform:none;letter-spacing:0;">(0 entries)</span></div>
-          <div id="repo-list"><span class="empty-state">No entries yet.</span></div>
-        </div>
-
-        <div class="sheets-bar">
-          <div class="sync-dot" id="sync-dot"></div>
-          <div class="sheets-info">Auto-syncing to <strong>Google Sheets</strong> on every entry</div>
-          <span class="sync-label" id="sync-label">ready</span>
-        </div>
+        <div id="log-list"><div class="log-empty">No taxonomies generated yet. Fill in the fields above and click "Add to log".</div></div>
       </div>
     </div>
   </div>
@@ -465,27 +454,41 @@
   </div>
 
 </div>
-
 <div id="toast"></div>
 
 <script>
-const SHEET_ID = '11AZsea2_TNEIv1Ml9AbWgNw28piAp91f0D7sxbSnJOY';
 const SEP = '-';
-
 const MEDIA_LEVELS = ['campaign','adset','ad'];
 let activeLevel = 'campaign';
 
+const FIELD_DEFS = {
+  creative:[
+    {id:'c-sow',label:'SOW name'},{id:'c-ctype',label:'Content type'},
+    {id:'c-creator',label:'Creator name'},{id:'c-asset',label:'Asset name'},
+    {id:'c-size',label:'Size'},{id:'c-details',label:'Creative details'},
+  ],
+  campaign:[
+    {id:'camp-stage',label:'Stage'},{id:'camp-opt',label:'Optimization'},
+    {id:'camp-country',label:'Country'},{id:'camp-tactic',label:'Tactic'},
+    {id:'camp-name',label:'Campaign name'},
+  ],
+  adset:[
+    {id:'adset-event',label:'Event'},{id:'adset-audcat',label:'Audience category'},
+    {id:'adset-auddetail',label:'Audience detail'},{id:'adset-content',label:'Content naming'},
+  ],
+  ad:[
+    {id:'ad-prodcat',label:'Product category'},{id:'ad-assettype',label:'Asset type'},
+    {id:'ad-posttype',label:'Post type'},{id:'ad-handle',label:'Handle name'},
+    {id:'ad-promo',label:'Promo'},{id:'ad-frame',label:'Frame naming'},
+  ],
+};
+
 const state = {
-  selectedAccount: null,
-  activeSchema: 'creative',
-  entries: [],
-  syncedCount: 0,
-  activeDim: null,
-  appsScriptUrl: localStorage.getItem('tb_apps_script_url') || '',
-  dims: {
-    accounts: {
-      label: 'Accounts', schema: 'both',
-      codes: [
+  selectedAccount:null, activeSchema:'creative', activeDim:null,
+  dims:{
+    accounts:{
+      label:'Accounts',schema:'both',
+      codes:[
         {code:'abnb',label:'Airbnb'},{code:'aero',label:'Aeroflow'},
         {code:'belb',label:'Bel Brands'},{code:'blis',label:'Bliss'},
         {code:'blue',label:'Bluehouse Salmon'},{code:'bona',label:'Bonafide'},
@@ -509,296 +512,201 @@ const state = {
         {code:'zepz',label:'ZEPZ'},{code:'belb2',label:'Gogo Squeeze'},
       ]
     },
-    campaignType: {
-      label: 'Campaign type', schema: 'media',
-      codes: [
-        {code:'brand',label:'Brand'},{code:'perf',label:'Performance'},
-        {code:'ret',label:'Retargeting'},{code:'pros',label:'Prospecting'},
-        {code:'awr',label:'Awareness'}
-      ]
-    },
-    channel: {
-      label: 'Channel', schema: 'media',
-      codes: [
-        {code:'ps',label:'Paid Search'},{code:'psoc',label:'Paid Social'},
-        {code:'dis',label:'Display'},{code:'vid',label:'Video'},
-        {code:'ctv',label:'CTV'},{code:'email',label:'Email'}
-      ]
-    },
-    geo: {
-      label: 'Market / Geo', schema: 'media',
-      codes: [
-        {code:'us',label:'United States'},{code:'uk',label:'United Kingdom'},
-        {code:'ca',label:'Canada'},{code:'emea',label:'EMEA'},
-        {code:'latam',label:'LATAM'},{code:'jp',label:'Japan'}
-      ]
-    },
-    audience: {
-      label: 'Audience', schema: 'media',
-      codes: [
-        {code:'pros',label:'Prospectors'},{code:'rem',label:'Remarketing'},
-        {code:'lal',label:'Lookalike'},{code:'crm',label:'CRM'}
-      ]
-    },
   }
 };
 
-function saveDims() { try { localStorage.setItem('tb_dims', JSON.stringify(state.dims)); } catch(e){} }
-function loadDims() { try { const s = localStorage.getItem('tb_dims'); if(s) state.dims = JSON.parse(s); } catch(e){} }
+// ── PERSISTENT LOG (localStorage) ──
+let log = [];
+function saveLog(){ try{ localStorage.setItem('tb_log', JSON.stringify(log)); }catch(e){} }
+function loadLog(){ try{ const s=localStorage.getItem('tb_log'); if(s) log=JSON.parse(s); }catch(e){} }
+loadLog();
+
+function saveDims(){ try{ localStorage.setItem('tb_dims', JSON.stringify(state.dims)); }catch(e){} }
+function loadDims(){ try{ const s=localStorage.getItem('tb_dims'); if(s) state.dims=JSON.parse(s); }catch(e){} }
 loadDims();
 
 let filteredAccounts = [...state.dims.accounts.codes];
 
 // ── UTILS ──
-function toast(msg, dur=2500) {
-  const el = document.getElementById('toast');
-  el.textContent = msg; el.classList.add('show');
+function toast(msg, dur=2000){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
   setTimeout(()=>el.classList.remove('show'), dur);
 }
-function setSync(status, label) {
-  document.getElementById('sync-dot').className = 'sync-dot ' + status;
-  document.getElementById('sync-label').textContent = label;
-}
-function sanitizeLower(input) {
-  input.value = input.value.toLowerCase().replace(/[^a-z0-9._-]/g,'');
-}
+function sanitizeLower(input){ input.value=input.value.toLowerCase().replace(/[^a-z0-9._-]/g,''); }
 function gv(id){ return (document.getElementById(id)?.value||'').trim().toLowerCase(); }
 
 // ── COPY ──
-function copyTax(schema) {
-  const el = document.getElementById('prev-'+schema);
-  const btn = document.getElementById('copy-'+schema);
-  const text = el.textContent;
-  if(!el.classList.contains('valid')) return;
-  navigator.clipboard.writeText(text).then(()=>{
-    btn.textContent = '✓ Copied';
-    btn.classList.add('copied');
-    setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('copied'); }, 1800);
-  }).catch(()=>{
-    const ta = document.createElement('textarea');
-    ta.value = text; document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); document.body.removeChild(ta);
-    btn.textContent = '✓ Copied'; btn.classList.add('copied');
-    setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('copied'); }, 1800);
+function copyText(text, btn, label='Copy', doneLabel='✓ Copied'){
+  navigator.clipboard.writeText(text).catch(()=>{
+    const t=document.createElement('textarea'); t.value=text;
+    document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
   });
+  if(btn){ btn.textContent=doneLabel; btn.classList.add('copied'); setTimeout(()=>{ btn.textContent=label; btn.classList.remove('copied'); }, 1800); }
 }
-
-function copyEntryStr(str, btn) {
-  navigator.clipboard.writeText(str).catch(()=>{
-    const ta = document.createElement('textarea');
-    ta.value = str; document.body.appendChild(ta); ta.select();
-    document.execCommand('copy'); document.body.removeChild(ta);
-  });
-  btn.textContent = '✓'; btn.classList.add('copied');
-  setTimeout(()=>{ btn.textContent='copy'; btn.classList.remove('copied'); }, 1800);
+function copyTax(schema){
+  const el=document.getElementById('prev-'+schema);
+  if(!el.classList.contains('valid')) return;
+  const btn=document.getElementById('copy-'+schema);
+  copyText(el.textContent, btn, 'Copy', '✓ Copied');
+}
+function copyLogEntry(id, btn){ const e=log.find(x=>x.id===id); if(e) copyText(e.taxonomy, btn, 'copy', '✓'); }
+function copyAll(){
+  if(!log.length){ toast('Nothing in the log yet.'); return; }
+  const text=log.map(e=>e.taxonomy).join('\n');
+  const btn=document.querySelector('.log-copy-all');
+  copyText(text, btn, 'Copy all', '✓ Copied');
+  toast('All taxonomies copied!');
 }
 
 // ── VIEWS ──
-function switchView(v, btn) {
+function switchView(v,btn){
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
   document.getElementById('view-'+v).classList.add('active');
   btn.classList.add('active');
   if(v==='admin') renderAdmin();
 }
-
-function switchSchema(s) {
-  state.activeSchema = s;
-  document.getElementById('schema-creative').style.display = s==='creative'?'':'none';
-  document.getElementById('schema-media').style.display = s==='media'?'':'none';
-  document.getElementById('btn-creative').classList.toggle('active', s==='creative');
-  document.getElementById('btn-media').classList.toggle('active', s==='media');
-  if(s==='creative') updatePrev('creative');
-  else updatePrev(activeLevel);
+function switchSchema(s){
+  state.activeSchema=s;
+  document.getElementById('schema-creative').style.display=s==='creative'?'':'none';
+  document.getElementById('schema-media').style.display=s==='media'?'':'none';
+  document.getElementById('btn-creative').className='schema-btn'+(s==='creative'?' active-creative':'');
+  document.getElementById('btn-media').className='schema-btn'+(s==='media'?' active-media':'');
+  if(s==='creative') updatePrev('creative'); else updatePrev(activeLevel);
 }
-
-// ── MEDIA LEVELS ──
-function switchLevel(level) {
-  activeLevel = level;
-  MEDIA_LEVELS.forEach(l => {
-    document.getElementById('level-'+l).style.display = l===level?'':'none';
-    const btn = document.getElementById('lvl-'+l);
-    btn.className = 'level-btn';
-    if(l===level) btn.classList.add('active-'+l);
+function switchLevel(level){
+  activeLevel=level;
+  MEDIA_LEVELS.forEach(l=>{
+    document.getElementById('level-'+l).style.display=l===level?'':'none';
+    document.getElementById('lvl-'+l).className='level-btn'+(l===level?' active-'+l:'');
   });
   updatePrev(level);
 }
 
 // ── ACCOUNTS ──
-function filterAccounts(q) {
-  filteredAccounts = state.dims.accounts.codes.filter(a =>
-    a.code.toLowerCase().includes(q.toLowerCase()) ||
-    a.label.toLowerCase().includes(q.toLowerCase())
-  );
+function filterAccounts(q){
+  filteredAccounts=state.dims.accounts.codes.filter(a=>a.code.includes(q.toLowerCase())||a.label.toLowerCase().includes(q.toLowerCase()));
   renderAccounts();
 }
-
-function renderAccounts() {
-  const list = document.getElementById('acc-list');
+function renderAccounts(){
+  const list=document.getElementById('acc-list');
   if(!filteredAccounts.length){ list.innerHTML='<div style="padding:12px 14px;font-size:12px;color:var(--text3);">No accounts found.</div>'; return; }
-  list.innerHTML = filteredAccounts.map(a=>`
+  list.innerHTML=filteredAccounts.map(a=>`
     <div class="acc-item ${state.selectedAccount===a.code?'active':''}" onclick="selectAcc('${a.code}')">
       <span style="flex:1">${a.label}</span>
       <span class="acc-code">${a.code}</span>
     </div>`).join('');
 }
-
-function selectAcc(code) {
-  state.selectedAccount = code;
+function selectAcc(code){
+  state.selectedAccount=code;
   renderAccounts();
   updatePrev('creative');
   MEDIA_LEVELS.forEach(l=>updatePrev(l));
 }
 
-// ── TAXONOMY BUILDERS ──
-function buildTaxonomy(schema) {
+// ── TAXONOMY + MISSING ──
+function buildTaxonomy(schema){
   if(!state.selectedAccount) return null;
-  let parts = [];
-
-  if(schema==='creative') {
-    parts = [state.selectedAccount, gv('c-sow'), gv('c-ctype'), gv('c-creator'), gv('c-asset'), gv('c-size'), gv('c-details')];
-  } else if(schema==='campaign') {
-    parts = [state.selectedAccount, gv('camp-stage'), gv('camp-opt'), gv('camp-country'), gv('camp-tactic'), gv('camp-name')];
-  } else if(schema==='adset') {
-    parts = [state.selectedAccount, gv('adset-event'), gv('adset-audcat'), gv('adset-auddetail'), gv('adset-content')];
-  } else if(schema==='ad') {
-    parts = [state.selectedAccount, gv('ad-prodcat'), gv('ad-assettype'), gv('ad-posttype'), gv('ad-handle'), gv('ad-promo'), gv('ad-frame')];
-  }
-
-  const filled = parts.filter(Boolean);
-  return filled.length >= 2 ? filled.join(SEP) : null;
+  let parts=[];
+  if(schema==='creative') parts=[state.selectedAccount,gv('c-sow'),gv('c-ctype'),gv('c-creator'),gv('c-asset'),gv('c-size'),gv('c-details')];
+  else if(schema==='campaign') parts=[state.selectedAccount,gv('camp-stage'),gv('camp-opt'),gv('camp-country'),gv('camp-tactic'),gv('camp-name')];
+  else if(schema==='adset') parts=[state.selectedAccount,gv('adset-event'),gv('adset-audcat'),gv('adset-auddetail'),gv('adset-content')];
+  else if(schema==='ad') parts=[state.selectedAccount,gv('ad-prodcat'),gv('ad-assettype'),gv('ad-posttype'),gv('ad-handle'),gv('ad-promo'),gv('ad-frame')];
+  const filled=parts.filter(Boolean);
+  return filled.length>=2 ? filled.join(SEP) : null;
+}
+function renderMissing(schema){
+  const bar=document.getElementById('missing-'+schema); if(!bar) return;
+  const defs=FIELD_DEFS[schema]||[];
+  const accOk=!!state.selectedAccount;
+  let html=`<span class="missing-pill${accOk?' done':''}">account</span>`;
+  defs.forEach(f=>{ html+=`<span class="missing-pill${gv(f.id)?' done':''}">${f.label}</span>`; });
+  bar.innerHTML=html;
+}
+function updatePrev(schema){
+  const s=buildTaxonomy(schema);
+  const el=document.getElementById('prev-'+schema); if(!el) return;
+  el.textContent=s||'— select an account and fill the fields —';
+  el.className='preview'+(s?' valid':'');
+  renderMissing(schema);
 }
 
-function updatePrev(schema) {
-  const s = buildTaxonomy(schema);
-  const el = document.getElementById('prev-'+schema);
-  if(!el) return;
-  el.textContent = s || '— select an account and fill the fields —';
-  el.className = 'preview' + (s?' valid':'');
-}
-
-// ── ADD ENTRY ──
-async function addEntry(schema) {
-  const tax = buildTaxonomy(schema);
+// ── ADD TO LOG ──
+function addEntry(schema){
+  const tax=buildTaxonomy(schema);
   if(!tax){ toast('Select an account and at least one field.'); return; }
-
-  if(schema==='creative') {
-    const sow=gv('c-sow'), creator=gv('c-creator'), asset=gv('c-asset'), details=gv('c-details');
-    if(sow && /[A-Z\s]/.test(sow)){ document.getElementById('err-sow').textContent='No uppercase or spaces.'; return; }
-    if(creator && /[A-Z\s]/.test(creator)){ document.getElementById('err-creator').textContent='No uppercase or spaces.'; return; }
-    if(asset && /[A-Z\s]/.test(asset)){ document.getElementById('err-asset').textContent='No uppercase or spaces.'; return; }
-    if(details && /[A-Z\s]/.test(details)){ document.getElementById('err-details').textContent='No uppercase or spaces.'; return; }
-    document.getElementById('err-sow').textContent='';
-    document.getElementById('err-creator').textContent='';
-    document.getElementById('err-asset').textContent='';
-    document.getElementById('err-details').textContent='';
+  if(schema==='creative'){
+    for(const[id,errId]of[['c-sow','err-sow'],['c-creator','err-creator'],['c-asset','err-asset'],['c-details','err-details']]){
+      const v=gv(id);
+      if(v&&/[A-Z\s]/.test(v)){ document.getElementById(errId).textContent='No uppercase or spaces.'; return; }
+      document.getElementById(errId).textContent='';
+    }
   }
-
-  const acc = state.dims.accounts.codes.find(a=>a.code===state.selectedAccount);
-  const levelLabel = schema==='creative' ? 'creative' : schema==='campaign' ? 'campaign' : schema==='adset' ? 'adset' : 'ad';
-  const entry = {
-    id: Date.now(),
-    taxonomy: tax,
-    schema: levelLabel,
-    account: acc?.label||state.selectedAccount,
-    accountCode: state.selectedAccount,
-    created: new Date().toLocaleDateString('en-CA'),
-    synced: false
-  };
-  state.entries.unshift(entry);
-  renderRepo();
-  updateStats();
-  await syncEntry(entry);
+  const now=new Date();
+  const time=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const date=now.toLocaleDateString('en-CA');
+  const entry={id:Date.now(),taxonomy:tax,schema,time,date};
+  log.unshift(entry);
+  saveLog();
+  renderLog();
+  toast('Added to log ✓');
 }
 
-// ── SYNC ──
-async function syncEntry(entry) {
-  setSync('syncing','syncing…');
-  const url = state.appsScriptUrl;
-  if(!url) {
-    document.getElementById('auth-note').style.display='block';
-    setSync('err','setup needed'); return;
-  }
-  try {
-    const params = new URLSearchParams({ taxonomy:entry.taxonomy, schema:entry.schema, account:entry.account, accountCode:entry.accountCode, created:entry.created });
-    await fetch(`${url}?${params}`, {method:'GET', mode:'no-cors'});
-    entry.synced = true; state.syncedCount++;
-    setSync('ok','✓ synced');
-    toast('Row added to Google Sheets ✓');
-  } catch(e) {
-    setSync('err','sync failed');
-    toast('Sync failed — check Apps Script URL');
-  }
-  renderRepo(); updateStats();
-}
-
-function setAppsScriptUrl(url) {
-  state.appsScriptUrl = url.trim();
-  localStorage.setItem('tb_apps_script_url', state.appsScriptUrl);
-  if(state.appsScriptUrl) {
-    document.getElementById('auth-note').style.display='none';
-    const pending = state.entries.filter(e=>!e.synced);
-    if(pending.length) { toast(`Syncing ${pending.length} pending entries…`); pending.forEach(e=>syncEntry(e)); }
-    else setSync('ok','ready');
-  }
-}
-if(state.appsScriptUrl) setTimeout(()=>setSync('ok','ready'), 100);
-
-// ── REPO ──
-function renderRepo() {
-  const el = document.getElementById('repo-list');
-  document.getElementById('repo-count').textContent = `(${state.entries.length} entries)`;
-  if(!state.entries.length){ el.innerHTML='<span class="empty-state">No entries yet.</span>'; return; }
-  el.innerHTML = state.entries.slice(0,20).map(e=>`
-    <div class="entry-row">
-      <span class="entry-str">${e.taxonomy}</span>
-      <span class="badge badge-${e.schema}">${e.schema}</span>
-      <span class="badge ${e.synced?'badge-ok':'badge-pending'}">${e.synced?'✓ synced':'pending'}</span>
-      <button class="entry-copy" onclick="copyEntryStr('${e.taxonomy}',this)">copy</button>
+// ── LOG ──
+function renderLog(){
+  const el=document.getElementById('log-list');
+  const count=log.length;
+  document.getElementById('log-count').textContent=count===0?'0 entries':`${count} entr${count===1?'y':'ies'}`;
+  if(!count){ el.innerHTML='<div class="log-empty">No taxonomies generated yet. Fill in the fields above and click "Add to log".</div>'; return; }
+  el.innerHTML=log.map((e,i)=>`
+    <div class="log-entry" id="lentry-${e.id}">
+      <span class="log-num">${count-i}</span>
+      <span class="log-tax">${e.taxonomy}</span>
+      <span class="log-badge ${e.schema}">${e.schema}</span>
+      <span class="log-time">${e.time}</span>
+      <button class="log-copy" onclick="copyLogEntry(${e.id},this)">copy</button>
+      <button class="log-del" onclick="deleteLogEntry(${e.id})" title="Remove">×</button>
     </div>`).join('');
-  if(state.entries.length>20) el.innerHTML+=`<div style="font-size:11px;color:var(--text3);padding:5px 0">+${state.entries.length-20} more in sheet</div>`;
+}
+function deleteLogEntry(id){
+  log=log.filter(e=>e.id!==id);
+  saveLog(); renderLog();
+}
+function clearLog(){
+  if(!log.length) return;
+  if(!confirm('Clear the entire log?')) return;
+  log=[]; saveLog(); renderLog();
 }
 
-function clearForm(schema) {
-  if(schema==='creative') {
+// ── FORM CLEAR ──
+function clearForm(schema){
+  if(schema==='creative'){
     ['c-ctype','c-size'].forEach(id=>document.getElementById(id).value='');
     ['c-sow','c-creator','c-asset','c-details'].forEach(id=>document.getElementById(id).value='');
     ['err-sow','err-creator','err-asset','err-details'].forEach(id=>document.getElementById(id).textContent='');
     updatePrev('creative');
   }
 }
-function clearMediaForm() {
-  ['camp-stage','camp-opt','camp-tactic',
-   'adset-audcat',
-   'ad-assettype','ad-posttype'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-  ['camp-country','camp-name',
-   'adset-event','adset-auddetail','adset-content',
-   'ad-prodcat','ad-handle','ad-promo','ad-frame'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+function clearMediaForm(){
+  ['camp-stage','camp-opt','camp-tactic','adset-audcat','ad-assettype','ad-posttype'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['camp-country','camp-name','adset-event','adset-auddetail','adset-content','ad-prodcat','ad-handle','ad-promo','ad-frame'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   MEDIA_LEVELS.forEach(l=>updatePrev(l));
 }
 
-function updateStats() {
-  document.getElementById('s-total').textContent = state.entries.length;
-  document.getElementById('s-creative').textContent = state.entries.filter(e=>e.schema==='creative').length;
-  document.getElementById('s-media').textContent = state.entries.filter(e=>['campaign','adset','ad'].includes(e.schema)).length;
-  document.getElementById('s-synced').textContent = state.entries.filter(e=>e.synced).length;
-}
-
 // ── ADMIN ──
-function renderAdmin() {
-  document.getElementById('dim-list').innerHTML = Object.keys(state.dims).map(k=>`
+function renderAdmin(){
+  document.getElementById('dim-list').innerHTML=Object.keys(state.dims).map(k=>`
     <div class="dim-item ${state.activeDim===k?'active':''}" onclick="selectDim('${k}')">
       <span>${state.dims[k].label}</span>
       <span class="dim-schema">${state.dims[k].schema}</span>
     </div>`).join('');
   if(state.activeDim) renderDimEditor(state.activeDim);
 }
-
-function selectDim(key) { state.activeDim = key; renderAdmin(); }
-
-function renderDimEditor(key) {
-  const dim = state.dims[key];
-  document.getElementById('admin-content').innerHTML = `
+function selectDim(key){ state.activeDim=key; renderAdmin(); }
+function renderDimEditor(key){
+  const dim=state.dims[key];
+  document.getElementById('admin-content').innerHTML=`
     <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px;">
       <h3 style="font-size:14px;font-weight:600;">${dim.label}</h3>
       <span style="font-size:11px;color:var(--text2)">${dim.schema} · ${dim.codes.length} codes</span>
@@ -810,9 +718,8 @@ function renderDimEditor(key) {
       <button class="btn btn-primary" onclick="addCode('${key}')">Add</button>
     </div>`;
 }
-
-function renderChips(key) {
-  const codes = state.dims[key].codes;
+function renderChips(key){
+  const codes=state.dims[key].codes;
   if(!codes.length) return '<span class="empty-state">No codes yet. Add one below.</span>';
   return codes.map((c,i)=>`
     <div class="code-chip">
@@ -821,32 +728,30 @@ function renderChips(key) {
       <button onclick="removeCode('${key}',${i})">×</button>
     </div>`).join('');
 }
-
-function addCode(key) {
-  const codeEl = document.getElementById(`new-code-${key}`);
-  const labelEl = document.getElementById(`new-label-${key}`);
-  const code = codeEl.value.trim().toLowerCase();
-  const label = labelEl.value.trim();
+function addCode(key){
+  const codeEl=document.getElementById(`new-code-${key}`);
+  const labelEl=document.getElementById(`new-label-${key}`);
+  const code=codeEl.value.trim().toLowerCase(), label=labelEl.value.trim();
   if(!code||!label){ toast('Code and label are both required.'); return; }
   if(state.dims[key].codes.find(c=>c.code===code)){ toast('That code already exists.'); return; }
   state.dims[key].codes.push({code,label});
   saveDims(); codeEl.value=''; labelEl.value='';
-  renderAdmin();
-  filteredAccounts=[...state.dims.accounts.codes]; renderAccounts();
+  renderAdmin(); filteredAccounts=[...state.dims.accounts.codes]; renderAccounts();
   toast(`Added ${code}`);
 }
-
-function removeCode(key, idx) {
-  const c = state.dims[key].codes[idx];
+function removeCode(key,idx){
+  const c=state.dims[key].codes[idx];
   state.dims[key].codes.splice(idx,1);
-  saveDims(); renderAdmin();
-  filteredAccounts=[...state.dims.accounts.codes]; renderAccounts();
+  saveDims(); renderAdmin(); filteredAccounts=[...state.dims.accounts.codes]; renderAccounts();
   toast(`Removed ${c.code}`);
 }
 
 // ── INIT ──
-filteredAccounts = [...state.dims.accounts.codes];
+filteredAccounts=[...state.dims.accounts.codes];
 renderAccounts();
+renderLog();
+updatePrev('creative');
+MEDIA_LEVELS.forEach(l=>updatePrev(l));
 </script>
 </body>
 </html>
