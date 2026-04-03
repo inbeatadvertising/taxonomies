@@ -6,50 +6,34 @@
 <title>Taxonomy Builder</title>
 <style>
   :root {
-    --bg: #ffffff;
-    --bg2: #f5f5f3;
-    --bg3: #ececea;
-    --border: rgba(0,0,0,0.12);
-    --border2: rgba(0,0,0,0.22);
-    --text: #1a1a18;
-    --text2: #6b6b68;
-    --text3: #9b9b97;
-    --green: #0f6e56;
-    --green-bg: #e1f5ee;
-    --red: #a32d2d;
-    --red-bg: #fcebeb;
-    --blue: #185fa5;
-    --blue-bg: #e6f1fb;
-    --amber: #854f0b;
-    --amber-bg: #faeeda;
-    --radius: 8px;
-    --radius-lg: 12px;
+    --bg: #ffffff; --bg2: #f5f5f3; --bg3: #ececea;
+    --border: rgba(0,0,0,0.12); --border2: rgba(0,0,0,0.22);
+    --text: #1a1a18; --text2: #6b6b68; --text3: #9b9b97;
+    --green: #0f6e56; --green-bg: #e1f5ee;
+    --red: #a32d2d; --red-bg: #fcebeb;
+    --blue: #185fa5; --blue-bg: #e6f1fb;
+    --amber: #854f0b; --amber-bg: #faeeda;
+    --purple: #534ab7; --purple-bg: #eeedfe;
+    --teal: #0f6e56; --teal-bg: #e1f5ee;
+    --radius: 8px; --radius-lg: 12px;
     --mono: 'Courier New', monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1e1e1c;
-      --bg2: #2a2a28;
-      --bg3: #333331;
-      --border: rgba(255,255,255,0.1);
-      --border2: rgba(255,255,255,0.2);
-      --text: #f0f0ee;
-      --text2: #a0a09c;
-      --text3: #6b6b68;
-      --green: #5dcaa5;
-      --green-bg: #04342c;
-      --red: #f09595;
-      --red-bg: #501313;
-      --blue: #85b7eb;
-      --blue-bg: #042c53;
-      --amber: #ef9f27;
-      --amber-bg: #412402;
+      --bg: #1e1e1c; --bg2: #2a2a28; --bg3: #333331;
+      --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.2);
+      --text: #f0f0ee; --text2: #a0a09c; --text3: #6b6b68;
+      --green: #5dcaa5; --green-bg: #04342c;
+      --red: #f09595; --red-bg: #501313;
+      --blue: #85b7eb; --blue-bg: #042c53;
+      --amber: #ef9f27; --amber-bg: #412402;
+      --purple: #afa9ec; --purple-bg: #26215c;
+      --teal: #5dcaa5; --teal-bg: #04342c;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13px; color: var(--text); background: var(--bg2); min-height: 100vh; }
 
-  /* HEADER */
   .header { background: var(--bg); border-bottom: 0.5px solid var(--border); padding: 0 24px; display: flex; align-items: center; height: 52px; gap: 16px; position: sticky; top: 0; z-index: 100; }
   .header h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; flex: 1; }
   .header .agency { font-size: 11px; color: var(--text2); }
@@ -57,43 +41,53 @@
   .tab { padding: 5px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 500; color: var(--text2); border: none; background: none; font-family: inherit; transition: all .15s; }
   .tab.active { background: var(--bg); color: var(--text); border: 0.5px solid var(--border); }
 
-  /* LAYOUT */
   .main { max-width: 1100px; margin: 0 auto; padding: 20px 24px; }
 
-  /* STATS */
   .stats-row { display: flex; gap: 10px; margin-bottom: 16px; }
   .stat { flex: 1; background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px 14px; }
   .stat .n { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
   .stat .l { font-size: 11px; color: var(--text2); margin-top: 2px; }
 
-  /* PANEL */
   .grid { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 14px; }
   .panel { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
   .panel-hd { padding: 8px 14px; border-bottom: 0.5px solid var(--border); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); }
 
-  /* ACCOUNT LIST */
   .acc-search { padding: 7px 10px; border-bottom: 0.5px solid var(--border); }
   .acc-search input { width: 100%; padding: 5px 9px; font-size: 12px; border: 0.5px solid var(--border2); border-radius: var(--radius); background: var(--bg2); color: var(--text); font-family: inherit; }
   .acc-search input:focus { outline: none; border-color: var(--blue); }
-  .acc-list { max-height: 500px; overflow-y: auto; }
+  .acc-list { max-height: 520px; overflow-y: auto; }
   .acc-item { padding: 6px 14px; cursor: pointer; display: flex; align-items: center; gap: 7px; border-bottom: 0.5px solid var(--border); transition: background .1s; }
   .acc-item:last-child { border-bottom: none; }
   .acc-item:hover { background: var(--bg2); }
   .acc-item.active { background: var(--blue-bg); color: var(--blue); }
   .acc-code { font-size: 10px; font-family: var(--mono); opacity: .6; margin-left: auto; }
 
-  /* SCHEMA TOGGLE */
+  /* SCHEMA TABS */
   .schema-toggle { display: flex; border-bottom: 0.5px solid var(--border); }
   .schema-btn { flex: 1; padding: 9px; font-size: 12px; font-weight: 500; cursor: pointer; border: none; background: none; font-family: inherit; color: var(--text2); transition: all .15s; }
   .schema-btn.active { background: var(--bg2); color: var(--text); }
-  .schema-btn:first-child { border-right: 0.5px solid var(--border); }
+  .schema-btn:not(:last-child) { border-right: 0.5px solid var(--border); }
+
+  /* MEDIA LEVEL SELECTOR */
+  .level-bar { display: flex; gap: 6px; padding: 10px 16px; border-bottom: 0.5px solid var(--border); background: var(--bg2); }
+  .level-lbl { font-size: 11px; color: var(--text2); font-weight: 500; align-self: center; margin-right: 4px; }
+  .level-btn { padding: 4px 12px; font-size: 11px; font-weight: 500; border-radius: 999px; cursor: pointer; border: 0.5px solid var(--border2); background: var(--bg); color: var(--text2); font-family: inherit; transition: all .15s; }
+  .level-btn.active-campaign { background: var(--blue-bg); color: var(--blue); border-color: var(--blue); }
+  .level-btn.active-adset { background: var(--purple-bg); color: var(--purple); border-color: var(--purple); }
+  .level-btn.active-ad { background: var(--teal-bg); color: var(--teal); border-color: var(--teal); }
 
   /* FORM */
   .form-area { padding: 16px; }
   .prev-lbl { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); margin-bottom: 5px; }
-  .preview { font-family: var(--mono); font-size: 12px; background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 9px 12px; min-height: 38px; word-break: break-all; line-height: 1.6; color: var(--text2); margin-bottom: 14px; transition: border-color .2s, color .2s; }
+  .preview-wrap { position: relative; margin-bottom: 14px; }
+  .preview { font-family: var(--mono); font-size: 12px; background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 9px 42px 9px 12px; min-height: 38px; word-break: break-all; line-height: 1.6; color: var(--text2); transition: border-color .2s, color .2s; }
   .preview.valid { border-color: var(--green); color: var(--green); font-weight: 500; }
+  .copy-btn { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); padding: 4px 9px; font-size: 11px; font-weight: 500; border-radius: 6px; cursor: pointer; border: 0.5px solid var(--border2); background: var(--bg); color: var(--text2); font-family: inherit; transition: all .15s; white-space: nowrap; }
+  .copy-btn:hover { background: var(--bg3); color: var(--text); }
+  .copy-btn.copied { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+
   .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
   .field { display: flex; flex-direction: column; gap: 3px; }
   .field label { font-size: 11px; font-weight: 500; color: var(--text2); }
   .field select, .field input { width: 100%; padding: 7px 10px; font-size: 12px; border: 0.5px solid var(--border2); border-radius: var(--radius); background: var(--bg); color: var(--text); font-family: inherit; }
@@ -107,19 +101,21 @@
   .btn:hover { background: var(--bg2); }
   .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
   .btn-primary:hover { opacity: .85; }
-  .btn-sm { padding: 3px 9px; font-size: 11px; }
-  .btn-danger { border-color: var(--red); color: var(--red); }
-  .btn-danger:hover { background: var(--red-bg); }
 
   /* REPO */
   .repo-area { border-top: 0.5px solid var(--border); padding: 12px 14px; }
   .repo-hd { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; }
-  .entry-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 0.5px solid var(--border); }
+  .entry-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 0.5px solid var(--border); }
   .entry-row:last-child { border-bottom: none; }
   .entry-str { font-family: var(--mono); font-size: 11px; flex: 1; word-break: break-all; }
+  .entry-copy { padding: 2px 8px; font-size: 10px; font-weight: 500; border-radius: 5px; cursor: pointer; border: 0.5px solid var(--border2); background: var(--bg); color: var(--text2); font-family: inherit; flex-shrink: 0; transition: all .15s; }
+  .entry-copy:hover { background: var(--bg2); }
+  .entry-copy.copied { background: var(--green-bg); color: var(--green); border-color: var(--green); }
   .badge { font-size: 10px; padding: 2px 7px; border-radius: 999px; white-space: nowrap; font-weight: 500; }
   .badge-creative { background: var(--blue-bg); color: var(--blue); }
-  .badge-media { background: var(--amber-bg); color: var(--amber); }
+  .badge-campaign { background: var(--blue-bg); color: var(--blue); }
+  .badge-adset { background: var(--purple-bg); color: var(--purple); }
+  .badge-ad { background: var(--teal-bg); color: var(--teal); }
   .badge-ok { background: var(--green-bg); color: var(--green); }
   .badge-pending { background: var(--bg2); color: var(--text2); }
 
@@ -134,12 +130,11 @@
   .sync-label { font-size: 11px; color: var(--text2); }
 
   /* AUTH NOTE */
-  .auth-note { margin: 12px 14px; padding: 12px 14px; background: var(--amber-bg); border: 0.5px solid var(--amber); border-radius: var(--radius); font-size: 11px; color: var(--amber); line-height: 1.7; }
+  .auth-note { margin: 0 14px 12px; padding: 12px 14px; background: var(--amber-bg); border: 0.5px solid var(--amber); border-radius: var(--radius); font-size: 11px; color: var(--amber); line-height: 1.7; }
   .auth-note strong { font-weight: 600; display: block; margin-bottom: 4px; }
   .auth-note ol { padding-left: 16px; margin: 6px 0; }
   .auth-note input { width: 100%; margin-top: 8px; padding: 6px 9px; font-size: 11px; border: 0.5px solid var(--amber); border-radius: var(--radius); background: var(--bg); color: var(--text); font-family: var(--mono); }
   .auth-note input:focus { outline: none; }
-  .auth-note a { color: inherit; }
 
   /* ADMIN */
   .admin-grid { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 14px; }
@@ -160,21 +155,19 @@
   .add-code-row input:focus { outline: none; border-color: var(--blue); }
   .empty-state { font-size: 12px; color: var(--text3); font-style: italic; }
 
-  /* VIEW */
   .view { display: none; }
   .view.active { display: block; }
 
-  /* TOAST */
   #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(10px); background: var(--text); color: var(--bg); padding: 9px 18px; border-radius: 999px; font-size: 12px; font-weight: 500; z-index: 999; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; white-space: nowrap; }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* RESPONSIVE */
   @media (max-width: 680px) {
     .grid, .admin-grid { grid-template-columns: 1fr; }
     .stats-row { flex-wrap: wrap; }
     .stat { min-width: calc(50% - 5px); }
     .main { padding: 12px 14px; }
     .header { padding: 0 14px; }
+    .field-grid-3 { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -201,32 +194,39 @@
     </div>
 
     <div class="grid">
-      <!-- ACCOUNT SIDEBAR -->
       <div class="panel">
         <div class="panel-hd">Account</div>
         <div class="acc-search"><input type="text" id="acc-search" placeholder="Search accounts…" oninput="filterAccounts(this.value)" /></div>
         <div class="acc-list" id="acc-list"></div>
       </div>
 
-      <!-- MAIN FORM -->
       <div class="panel">
         <div class="schema-toggle">
           <button class="schema-btn active" id="btn-creative" onclick="switchSchema('creative')">Creative assets</button>
           <button class="schema-btn" id="btn-media" onclick="switchSchema('media')">Paid media</button>
         </div>
 
-        <!-- CREATIVE SCHEMA -->
+        <!-- ── CREATIVE ── -->
         <div id="schema-creative">
           <div class="form-area">
             <div class="prev-lbl">Preview</div>
-            <div class="preview" id="prev-creative">— select an account and fill the fields —</div>
+            <div class="preview-wrap">
+              <div class="preview" id="prev-creative">— select an account and fill the fields —</div>
+              <button class="copy-btn" id="copy-creative" onclick="copyTax('creative')">Copy</button>
+            </div>
             <div class="field-grid">
+              <div class="field">
+                <label>SOW name</label>
+                <input type="text" id="c-sow" placeholder="e.g. sow1" oninput="sanitizeLower(this);updatePrev('creative')" autocomplete="off" />
+                <div class="field-hint">lowercase · no spaces</div>
+                <div class="field-error" id="err-sow"></div>
+              </div>
               <div class="field">
                 <label>Content type</label>
                 <select id="c-ctype" onchange="updatePrev('creative')">
                   <option value="">—</option>
-                  <option value="UGC">UGC</option>
-                  <option value="BlinkAds">Blink Ads</option>
+                  <option value="ugc">UGC</option>
+                  <option value="blinkads">Blink Ads</option>
                 </select>
               </div>
               <div class="field">
@@ -249,6 +249,12 @@
                   <option value="4:5">4:5</option>
                 </select>
               </div>
+              <div class="field">
+                <label>Creative details</label>
+                <input type="text" id="c-details" placeholder="e.g. hook-price" oninput="sanitizeLower(this);updatePrev('creative')" autocomplete="off" />
+                <div class="field-hint">lowercase · no spaces · use - between words</div>
+                <div class="field-error" id="err-details"></div>
+              </div>
             </div>
             <div class="btn-row">
               <button class="btn btn-primary" onclick="addEntry('creative')">Add + sync to sheet</button>
@@ -257,56 +263,173 @@
           </div>
         </div>
 
-        <!-- MEDIA SCHEMA -->
+        <!-- ── PAID MEDIA ── -->
         <div id="schema-media" style="display:none">
-          <div class="form-area">
-            <div class="prev-lbl">Preview</div>
-            <div class="preview" id="prev-media">— select an account and fill the fields —</div>
+          <div class="level-bar">
+            <span class="level-lbl">Level:</span>
+            <button class="level-btn active-campaign" id="lvl-campaign" onclick="switchLevel('campaign')">Campaign name</button>
+            <button class="level-btn" id="lvl-adset" onclick="switchLevel('adset')">Ad set name</button>
+            <button class="level-btn" id="lvl-ad" onclick="switchLevel('ad')">Ad name</button>
+          </div>
+
+          <!-- CAMPAIGN NAME: account · stage · optimization · country · tactic · campaign-name -->
+          <div id="level-campaign" class="form-area">
+            <div class="prev-lbl">Preview — campaign name</div>
+            <div class="preview-wrap">
+              <div class="preview" id="prev-campaign">— select an account and fill the fields —</div>
+              <button class="copy-btn" id="copy-campaign" onclick="copyTax('campaign')">Copy</button>
+            </div>
             <div class="field-grid">
               <div class="field">
-                <label>Campaign type</label>
-                <select id="m-camptype" onchange="updatePrev('media')"></select>
-              </div>
-              <div class="field">
-                <label>Channel</label>
-                <select id="m-channel" onchange="updatePrev('media')"></select>
-              </div>
-              <div class="field">
-                <label>Market / Geo</label>
-                <select id="m-geo" onchange="updatePrev('media')"></select>
-              </div>
-              <div class="field">
-                <label>Audience</label>
-                <select id="m-audience" onchange="updatePrev('media')"></select>
-              </div>
-              <div class="field">
-                <label>Quarter</label>
-                <select id="m-quarter" onchange="updatePrev('media')">
+                <label>Stage</label>
+                <select id="camp-stage" onchange="updatePrev('campaign')">
                   <option value="">—</option>
-                  <option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option>
+                  <option value="tof">TOF</option>
+                  <option value="mof">MOF</option>
+                  <option value="bof">BOF</option>
                 </select>
               </div>
               <div class="field">
-                <label>Year</label>
-                <input type="text" id="m-year" placeholder="2025" maxlength="4" oninput="updatePrev('media')" />
+                <label>Optimization</label>
+                <select id="camp-opt" onchange="updatePrev('campaign')">
+                  <option value="">—</option>
+                  <option value="purchase">Purchase</option>
+                  <option value="traffic">Traffic</option>
+                  <option value="engagement">Engagement</option>
+                  <option value="view">View</option>
+                  <option value="reach">Reach</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Country (Alpha-3)</label>
+                <input type="text" id="camp-country" placeholder="e.g. usa, gbr, can" maxlength="3" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
+                <div class="field-hint">3-letter ISO code · lowercase</div>
+              </div>
+              <div class="field">
+                <label>Tactic</label>
+                <select id="camp-tactic" onchange="updatePrev('campaign')">
+                  <option value="">—</option>
+                  <option value="prospecting">Prospecting</option>
+                  <option value="retargeting">Retargeting</option>
+                </select>
+              </div>
+              <div class="field" style="grid-column: span 2;">
+                <label>Campaign name</label>
+                <input type="text" id="camp-name" placeholder="e.g. summersale2025" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
+                <div class="field-hint">lowercase · no spaces</div>
               </div>
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" onclick="addEntry('media')">Add + sync to sheet</button>
-              <button class="btn" onclick="clearForm('media')">Clear</button>
+              <button class="btn btn-primary" onclick="addEntry('campaign')">Add + sync to sheet</button>
+              <button class="btn" onclick="clearMediaForm()">Clear</button>
+            </div>
+          </div>
+
+          <!-- AD SET NAME: account · event · audience-category · audience-detail · content-naming -->
+          <div id="level-adset" class="form-area" style="display:none">
+            <div class="prev-lbl">Preview — ad set name</div>
+            <div class="preview-wrap">
+              <div class="preview" id="prev-adset">— select an account and fill the fields —</div>
+              <button class="copy-btn" id="copy-adset" onclick="copyTax('adset')">Copy</button>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Event</label>
+                <input type="text" id="adset-event" placeholder="e.g. purchase" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                <div class="field-hint">lowercase · no spaces</div>
+              </div>
+              <div class="field">
+                <label>Audience category</label>
+                <select id="adset-audcat" onchange="updatePrev('adset')">
+                  <option value="">—</option>
+                  <option value="interests">Interests</option>
+                  <option value="broad">Broad</option>
+                  <option value="lookalike">Lookalike</option>
+                  <option value="retargeting">Retargeting</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Audience detail</label>
+                <input type="text" id="adset-auddetail" placeholder="e.g. fitness-enthusiasts" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                <div class="field-hint">lowercase · use - between words</div>
+              </div>
+              <div class="field">
+                <label>Content naming</label>
+                <input type="text" id="adset-content" placeholder="e.g. ugc-video" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                <div class="field-hint">lowercase · use - between words</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="addEntry('adset')">Add + sync to sheet</button>
+              <button class="btn" onclick="clearMediaForm()">Clear</button>
+            </div>
+          </div>
+
+          <!-- AD NAME: account · product-category · asset-type · post-type · handle-name · promo · frame-naming -->
+          <div id="level-ad" class="form-area" style="display:none">
+            <div class="prev-lbl">Preview — ad name</div>
+            <div class="preview-wrap">
+              <div class="preview" id="prev-ad">— select an account and fill the fields —</div>
+              <button class="copy-btn" id="copy-ad" onclick="copyTax('ad')">Copy</button>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Product category</label>
+                <input type="text" id="ad-prodcat" placeholder="e.g. skincare" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                <div class="field-hint">lowercase · no spaces</div>
+              </div>
+              <div class="field">
+                <label>Asset type</label>
+                <select id="ad-assettype" onchange="updatePrev('ad')">
+                  <option value="">—</option>
+                  <option value="static">Static</option>
+                  <option value="video">Video</option>
+                  <option value="flexible">Flexible</option>
+                  <option value="dynamic">Dynamic</option>
+                  <option value="carousel">Carousel</option>
+                  <option value="catalog">Catalog</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Post type</label>
+                <select id="ad-posttype" onchange="updatePrev('ad')">
+                  <option value="">—</option>
+                  <option value="whitelisting">Whitelisting</option>
+                  <option value="darkposting">Darkposting</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Handle name</label>
+                <input type="text" id="ad-handle" placeholder="e.g. brandhandle" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                <div class="field-hint">lowercase · no spaces</div>
+              </div>
+              <div class="field">
+                <label>Promo</label>
+                <input type="text" id="ad-promo" placeholder="e.g. 20off" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                <div class="field-hint">lowercase · no spaces</div>
+              </div>
+              <div class="field">
+                <label>Frame naming</label>
+                <input type="text" id="ad-frame" placeholder="e.g. hook-benefit-cta" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                <div class="field-hint">lowercase · use - between words</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="addEntry('ad')">Add + sync to sheet</button>
+              <button class="btn" onclick="clearMediaForm()">Clear</button>
             </div>
           </div>
         </div>
 
-        <!-- AUTH NOTE (hidden until needed) -->
+        <!-- AUTH NOTE -->
         <div id="auth-note" style="display:none" class="auth-note">
           <strong>One-time Google Sheets setup needed</strong>
-          To auto-deliver entries to your sheet, an Apps Script Web App is required:
+          To auto-deliver entries to your sheet:
           <ol>
             <li>Open your Google Sheet → <strong>Extensions → Apps Script</strong></li>
-            <li>Paste the receiver script (see README tab) → <strong>Deploy → New deployment → Web App</strong></li>
+            <li>Paste the receiver script → <strong>Deploy → New deployment → Web App</strong></li>
             <li>Set access to <strong>Anyone</strong> → Deploy → copy the URL</li>
-            <li>Paste it below and all pending entries will sync instantly</li>
+            <li>Paste it below — all pending entries will sync instantly</li>
           </ol>
           <input type="text" id="apps-script-url" placeholder="Paste Apps Script Web App URL here…" oninput="setAppsScriptUrl(this.value)" />
         </div>
@@ -341,13 +464,16 @@
     </div>
   </div>
 
-</div><!-- /main -->
+</div>
 
 <div id="toast"></div>
 
 <script>
 const SHEET_ID = '11AZsea2_TNEIv1Ml9AbWgNw28piAp91f0D7sxbSnJOY';
 const SEP = '-';
+
+const MEDIA_LEVELS = ['campaign','adset','ad'];
+let activeLevel = 'campaign';
 
 const state = {
   selectedAccount: null,
@@ -360,98 +486,112 @@ const state = {
     accounts: {
       label: 'Accounts', schema: 'both',
       codes: [
-        {code:'ABNB',label:'Airbnb'},{code:'AERO',label:'Aeroflow'},
-        {code:'BELB',label:'Bel Brands'},{code:'BLIS',label:'Bliss'},
-        {code:'BLUE',label:'Bluehouse Salmon'},{code:'BONA',label:'Bonafide'},
-        {code:'BOOK',label:'Booksy'},{code:'CARE',label:'Care Access'},
-        {code:'CSCA',label:'ClearScore CA'},{code:'DAFI',label:'Dafi AI'},
-        {code:'DESC',label:'Descript'},{code:'FNDH',label:'Found Health'},
-        {code:'GENO',label:'Genomelink'},{code:'GFKG',label:'GFK'},
-        {code:'GOTJ',label:'Got Junk'},{code:'GROW',label:'Grow Therapy'},
-        {code:'HOOM',label:'HOOM'},{code:'HURO',label:'Hurom'},
-        {code:'KEPR',label:'Keeper Tax'},{code:'KIAT',label:'KIA'},
-        {code:'LGSH',label:'Legal Shield'},{code:'MEDI',label:'MediUSA'},
-        {code:'MIRO',label:'Miro'},{code:'MOGU',label:'Mogu Mogu'},
-        {code:'NACP',label:'National Consumer'},{code:'NIIQ',label:'NielsenIQ'},
-        {code:'NMAX',label:'Nutramax'},{code:'NURS',label:'Nurse'},
-        {code:'OURA',label:'Oura Ring'},{code:'POLA',label:'Polarsteps'},
-        {code:'PRIZ',label:'PrizePick'},{code:'QUNO',label:'Qunol'},
-        {code:'RELI',label:'Relias'},{code:'SLYN',label:'Slynumber'},
-        {code:'SOLJ',label:'Sol De Janeiro'},{code:'SUPR',label:'SuprDOG'},
-        {code:'TCL1',label:'Test Client 1'},{code:'WGAC',label:'Who Gives A Crap'},
-        {code:'WCAN',label:'WCAN'},{code:'XERO',label:'Xero'},
-        {code:'ZEPZ',label:'ZEPZ'},{code:'BELB2',label:'Gogo Squeeze'},
+        {code:'abnb',label:'Airbnb'},{code:'aero',label:'Aeroflow'},
+        {code:'belb',label:'Bel Brands'},{code:'blis',label:'Bliss'},
+        {code:'blue',label:'Bluehouse Salmon'},{code:'bona',label:'Bonafide'},
+        {code:'book',label:'Booksy'},{code:'care',label:'Care Access'},
+        {code:'csca',label:'ClearScore CA'},{code:'dafi',label:'Dafi AI'},
+        {code:'desc',label:'Descript'},{code:'fndh',label:'Found Health'},
+        {code:'geno',label:'Genomelink'},{code:'gfkg',label:'GFK'},
+        {code:'gotj',label:'Got Junk'},{code:'grow',label:'Grow Therapy'},
+        {code:'hoom',label:'HOOM'},{code:'huro',label:'Hurom'},
+        {code:'kepr',label:'Keeper Tax'},{code:'kiat',label:'KIA'},
+        {code:'lgsh',label:'Legal Shield'},{code:'medi',label:'MediUSA'},
+        {code:'miro',label:'Miro'},{code:'mogu',label:'Mogu Mogu'},
+        {code:'nacp',label:'National Consumer'},{code:'niiq',label:'NielsenIQ'},
+        {code:'nmax',label:'Nutramax'},{code:'nurs',label:'Nurse'},
+        {code:'oura',label:'Oura Ring'},{code:'pola',label:'Polarsteps'},
+        {code:'priz',label:'PrizePick'},{code:'quno',label:'Qunol'},
+        {code:'reli',label:'Relias'},{code:'slyn',label:'Slynumber'},
+        {code:'solj',label:'Sol De Janeiro'},{code:'supr',label:'SuprDOG'},
+        {code:'tcl1',label:'Test Client 1'},{code:'wgac',label:'Who Gives A Crap'},
+        {code:'wcan',label:'WCAN'},{code:'xero',label:'Xero'},
+        {code:'zepz',label:'ZEPZ'},{code:'belb2',label:'Gogo Squeeze'},
       ]
     },
     campaignType: {
       label: 'Campaign type', schema: 'media',
       codes: [
-        {code:'BRAND',label:'Brand'},{code:'PERF',label:'Performance'},
-        {code:'RET',label:'Retargeting'},{code:'PROS',label:'Prospecting'},
-        {code:'AWR',label:'Awareness'}
+        {code:'brand',label:'Brand'},{code:'perf',label:'Performance'},
+        {code:'ret',label:'Retargeting'},{code:'pros',label:'Prospecting'},
+        {code:'awr',label:'Awareness'}
       ]
     },
     channel: {
       label: 'Channel', schema: 'media',
       codes: [
-        {code:'PS',label:'Paid Search'},{code:'PSOC',label:'Paid Social'},
-        {code:'DIS',label:'Display'},{code:'VID',label:'Video'},
-        {code:'CTV',label:'CTV'},{code:'EMAIL',label:'Email'}
+        {code:'ps',label:'Paid Search'},{code:'psoc',label:'Paid Social'},
+        {code:'dis',label:'Display'},{code:'vid',label:'Video'},
+        {code:'ctv',label:'CTV'},{code:'email',label:'Email'}
       ]
     },
     geo: {
       label: 'Market / Geo', schema: 'media',
       codes: [
-        {code:'US',label:'United States'},{code:'UK',label:'United Kingdom'},
-        {code:'CA',label:'Canada'},{code:'EMEA',label:'EMEA'},
-        {code:'LATAM',label:'LATAM'},{code:'JP',label:'Japan'}
+        {code:'us',label:'United States'},{code:'uk',label:'United Kingdom'},
+        {code:'ca',label:'Canada'},{code:'emea',label:'EMEA'},
+        {code:'latam',label:'LATAM'},{code:'jp',label:'Japan'}
       ]
     },
     audience: {
       label: 'Audience', schema: 'media',
       codes: [
-        {code:'PROS',label:'Prospectors'},{code:'REM',label:'Remarketing'},
-        {code:'LAL',label:'Lookalike'},{code:'CRM',label:'CRM'}
+        {code:'pros',label:'Prospectors'},{code:'rem',label:'Remarketing'},
+        {code:'lal',label:'Lookalike'},{code:'crm',label:'CRM'}
       ]
     },
   }
 };
 
-// persist admin edits in localStorage
-function saveDims() {
-  try { localStorage.setItem('tb_dims', JSON.stringify(state.dims)); } catch(e){}
-}
-function loadDims() {
-  try {
-    const saved = localStorage.getItem('tb_dims');
-    if(saved) state.dims = JSON.parse(saved);
-  } catch(e){}
-}
+function saveDims() { try { localStorage.setItem('tb_dims', JSON.stringify(state.dims)); } catch(e){} }
+function loadDims() { try { const s = localStorage.getItem('tb_dims'); if(s) state.dims = JSON.parse(s); } catch(e){} }
 loadDims();
 
 let filteredAccounts = [...state.dims.accounts.codes];
 
-// ── TOAST ──
+// ── UTILS ──
 function toast(msg, dur=2500) {
   const el = document.getElementById('toast');
   el.textContent = msg; el.classList.add('show');
   setTimeout(()=>el.classList.remove('show'), dur);
 }
-
-// ── SYNC STATUS ──
 function setSync(status, label) {
-  const dot = document.getElementById('sync-dot');
-  const lbl = document.getElementById('sync-label');
-  dot.className = 'sync-dot ' + status;
-  lbl.textContent = label;
+  document.getElementById('sync-dot').className = 'sync-dot ' + status;
+  document.getElementById('sync-label').textContent = label;
 }
-
-// ── SANITIZE ──
 function sanitizeLower(input) {
   input.value = input.value.toLowerCase().replace(/[^a-z0-9._-]/g,'');
 }
+function gv(id){ return (document.getElementById(id)?.value||'').trim().toLowerCase(); }
 
-function gv(id){ return (document.getElementById(id)?.value||'').trim(); }
+// ── COPY ──
+function copyTax(schema) {
+  const el = document.getElementById('prev-'+schema);
+  const btn = document.getElementById('copy-'+schema);
+  const text = el.textContent;
+  if(!el.classList.contains('valid')) return;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent = '✓ Copied';
+    btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('copied'); }, 1800);
+  }).catch(()=>{
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    btn.textContent = '✓ Copied'; btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('copied'); }, 1800);
+  });
+}
+
+function copyEntryStr(str, btn) {
+  navigator.clipboard.writeText(str).catch(()=>{
+    const ta = document.createElement('textarea');
+    ta.value = str; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  });
+  btn.textContent = '✓'; btn.classList.add('copied');
+  setTimeout(()=>{ btn.textContent='copy'; btn.classList.remove('copied'); }, 1800);
+}
 
 // ── VIEWS ──
 function switchView(v, btn) {
@@ -468,8 +608,20 @@ function switchSchema(s) {
   document.getElementById('schema-media').style.display = s==='media'?'':'none';
   document.getElementById('btn-creative').classList.toggle('active', s==='creative');
   document.getElementById('btn-media').classList.toggle('active', s==='media');
-  populateMediaSelects();
-  updatePrev(s);
+  if(s==='creative') updatePrev('creative');
+  else updatePrev(activeLevel);
+}
+
+// ── MEDIA LEVELS ──
+function switchLevel(level) {
+  activeLevel = level;
+  MEDIA_LEVELS.forEach(l => {
+    document.getElementById('level-'+l).style.display = l===level?'':'none';
+    const btn = document.getElementById('lvl-'+l);
+    btn.className = 'level-btn';
+    if(l===level) btn.classList.add('active-'+l);
+  });
+  updatePrev(level);
 }
 
 // ── ACCOUNTS ──
@@ -483,9 +635,7 @@ function filterAccounts(q) {
 
 function renderAccounts() {
   const list = document.getElementById('acc-list');
-  if(!filteredAccounts.length){
-    list.innerHTML='<div style="padding:12px 14px;font-size:12px;color:var(--text3);">No accounts found.</div>'; return;
-  }
+  if(!filteredAccounts.length){ list.innerHTML='<div style="padding:12px 14px;font-size:12px;color:var(--text3);">No accounts found.</div>'; return; }
   list.innerHTML = filteredAccounts.map(a=>`
     <div class="acc-item ${state.selectedAccount===a.code?'active':''}" onclick="selectAcc('${a.code}')">
       <span style="flex:1">${a.label}</span>
@@ -497,21 +647,26 @@ function selectAcc(code) {
   state.selectedAccount = code;
   renderAccounts();
   updatePrev('creative');
-  updatePrev('media');
+  MEDIA_LEVELS.forEach(l=>updatePrev(l));
 }
 
-// ── PREVIEW ──
+// ── TAXONOMY BUILDERS ──
 function buildTaxonomy(schema) {
   if(!state.selectedAccount) return null;
+  let parts = [];
+
   if(schema==='creative') {
-    const parts = [state.selectedAccount, gv('c-ctype'), gv('c-creator'), gv('c-asset'), gv('c-size')];
-    const filled = parts.filter(Boolean);
-    return filled.length >= 2 ? filled.join(SEP) : null;
-  } else {
-    const q=gv('m-quarter'), yr=gv('m-year');
-    const parts = [state.selectedAccount, gv('m-camptype'), gv('m-channel'), gv('m-geo'), gv('m-audience'), q&&yr?`${q}${yr}`:(q||yr)].filter(Boolean);
-    return parts.length >= 2 ? parts.join(SEP) : null;
+    parts = [state.selectedAccount, gv('c-sow'), gv('c-ctype'), gv('c-creator'), gv('c-asset'), gv('c-size'), gv('c-details')];
+  } else if(schema==='campaign') {
+    parts = [state.selectedAccount, gv('camp-stage'), gv('camp-opt'), gv('camp-country'), gv('camp-tactic'), gv('camp-name')];
+  } else if(schema==='adset') {
+    parts = [state.selectedAccount, gv('adset-event'), gv('adset-audcat'), gv('adset-auddetail'), gv('adset-content')];
+  } else if(schema==='ad') {
+    parts = [state.selectedAccount, gv('ad-prodcat'), gv('ad-assettype'), gv('ad-posttype'), gv('ad-handle'), gv('ad-promo'), gv('ad-frame')];
   }
+
+  const filled = parts.filter(Boolean);
+  return filled.length >= 2 ? filled.join(SEP) : null;
 }
 
 function updatePrev(schema) {
@@ -526,18 +681,25 @@ function updatePrev(schema) {
 async function addEntry(schema) {
   const tax = buildTaxonomy(schema);
   if(!tax){ toast('Select an account and at least one field.'); return; }
+
   if(schema==='creative') {
-    const creator = gv('c-creator'), asset = gv('c-asset');
+    const sow=gv('c-sow'), creator=gv('c-creator'), asset=gv('c-asset'), details=gv('c-details');
+    if(sow && /[A-Z\s]/.test(sow)){ document.getElementById('err-sow').textContent='No uppercase or spaces.'; return; }
     if(creator && /[A-Z\s]/.test(creator)){ document.getElementById('err-creator').textContent='No uppercase or spaces.'; return; }
     if(asset && /[A-Z\s]/.test(asset)){ document.getElementById('err-asset').textContent='No uppercase or spaces.'; return; }
+    if(details && /[A-Z\s]/.test(details)){ document.getElementById('err-details').textContent='No uppercase or spaces.'; return; }
+    document.getElementById('err-sow').textContent='';
     document.getElementById('err-creator').textContent='';
     document.getElementById('err-asset').textContent='';
+    document.getElementById('err-details').textContent='';
   }
+
   const acc = state.dims.accounts.codes.find(a=>a.code===state.selectedAccount);
+  const levelLabel = schema==='creative' ? 'creative' : schema==='campaign' ? 'campaign' : schema==='adset' ? 'adset' : 'ad';
   const entry = {
     id: Date.now(),
     taxonomy: tax,
-    schema,
+    schema: levelLabel,
     account: acc?.label||state.selectedAccount,
     accountCode: state.selectedAccount,
     created: new Date().toLocaleDateString('en-CA'),
@@ -549,34 +711,25 @@ async function addEntry(schema) {
   await syncEntry(entry);
 }
 
-// ── SHEETS SYNC ──
+// ── SYNC ──
 async function syncEntry(entry) {
   setSync('syncing','syncing…');
   const url = state.appsScriptUrl;
   if(!url) {
     document.getElementById('auth-note').style.display='block';
-    setSync('err','setup needed');
-    return;
+    setSync('err','setup needed'); return;
   }
   try {
-    const params = new URLSearchParams({
-      taxonomy: entry.taxonomy,
-      schema: entry.schema,
-      account: entry.account,
-      accountCode: entry.accountCode,
-      created: entry.created
-    });
+    const params = new URLSearchParams({ taxonomy:entry.taxonomy, schema:entry.schema, account:entry.account, accountCode:entry.accountCode, created:entry.created });
     await fetch(`${url}?${params}`, {method:'GET', mode:'no-cors'});
-    entry.synced = true;
-    state.syncedCount++;
+    entry.synced = true; state.syncedCount++;
     setSync('ok','✓ synced');
     toast('Row added to Google Sheets ✓');
   } catch(e) {
     setSync('err','sync failed');
     toast('Sync failed — check Apps Script URL');
   }
-  renderRepo();
-  updateStats();
+  renderRepo(); updateStats();
 }
 
 function setAppsScriptUrl(url) {
@@ -589,11 +742,7 @@ function setAppsScriptUrl(url) {
     else setSync('ok','ready');
   }
 }
-
-// check saved URL on load
-if(state.appsScriptUrl) {
-  setTimeout(()=>setSync('ok','ready'), 100);
-}
+if(state.appsScriptUrl) setTimeout(()=>setSync('ok','ready'), 100);
 
 // ── REPO ──
 function renderRepo() {
@@ -603,8 +752,9 @@ function renderRepo() {
   el.innerHTML = state.entries.slice(0,20).map(e=>`
     <div class="entry-row">
       <span class="entry-str">${e.taxonomy}</span>
-      <span class="badge badge-${e.schema}">${e.schema==='creative'?'Creative':'Media'}</span>
+      <span class="badge badge-${e.schema}">${e.schema}</span>
       <span class="badge ${e.synced?'badge-ok':'badge-pending'}">${e.synced?'✓ synced':'pending'}</span>
+      <button class="entry-copy" onclick="copyEntryStr('${e.taxonomy}',this)">copy</button>
     </div>`).join('');
   if(state.entries.length>20) el.innerHTML+=`<div style="font-size:11px;color:var(--text3);padding:5px 0">+${state.entries.length-20} more in sheet</div>`;
 }
@@ -612,38 +762,31 @@ function renderRepo() {
 function clearForm(schema) {
   if(schema==='creative') {
     ['c-ctype','c-size'].forEach(id=>document.getElementById(id).value='');
-    ['c-creator','c-asset'].forEach(id=>document.getElementById(id).value='');
-    ['err-creator','err-asset'].forEach(id=>document.getElementById(id).textContent='');
-  } else {
-    ['m-camptype','m-channel','m-geo','m-audience','m-quarter'].forEach(id=>document.getElementById(id).value='');
-    document.getElementById('m-year').value='';
+    ['c-sow','c-creator','c-asset','c-details'].forEach(id=>document.getElementById(id).value='');
+    ['err-sow','err-creator','err-asset','err-details'].forEach(id=>document.getElementById(id).textContent='');
+    updatePrev('creative');
   }
-  updatePrev(schema);
+}
+function clearMediaForm() {
+  ['camp-stage','camp-opt','camp-tactic',
+   'adset-audcat',
+   'ad-assettype','ad-posttype'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['camp-country','camp-name',
+   'adset-event','adset-auddetail','adset-content',
+   'ad-prodcat','ad-handle','ad-promo','ad-frame'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  MEDIA_LEVELS.forEach(l=>updatePrev(l));
 }
 
 function updateStats() {
   document.getElementById('s-total').textContent = state.entries.length;
   document.getElementById('s-creative').textContent = state.entries.filter(e=>e.schema==='creative').length;
-  document.getElementById('s-media').textContent = state.entries.filter(e=>e.schema==='media').length;
+  document.getElementById('s-media').textContent = state.entries.filter(e=>['campaign','adset','ad'].includes(e.schema)).length;
   document.getElementById('s-synced').textContent = state.entries.filter(e=>e.synced).length;
-}
-
-// ── MEDIA SELECTS ──
-function populateSelect(id, dimKey) {
-  const el = document.getElementById(id); if(!el) return;
-  el.innerHTML = '<option value="">—</option>' + (state.dims[dimKey]?.codes||[]).map(c=>`<option value="${c.code}">${c.label} (${c.code})</option>`).join('');
-}
-function populateMediaSelects() {
-  populateSelect('m-camptype','campaignType');
-  populateSelect('m-channel','channel');
-  populateSelect('m-geo','geo');
-  populateSelect('m-audience','audience');
 }
 
 // ── ADMIN ──
 function renderAdmin() {
-  const list = document.getElementById('dim-list');
-  list.innerHTML = Object.keys(state.dims).map(k=>`
+  document.getElementById('dim-list').innerHTML = Object.keys(state.dims).map(k=>`
     <div class="dim-item ${state.activeDim===k?'active':''}" onclick="selectDim('${k}')">
       <span>${state.dims[k].label}</span>
       <span class="dim-schema">${state.dims[k].schema}</span>
@@ -651,10 +794,7 @@ function renderAdmin() {
   if(state.activeDim) renderDimEditor(state.activeDim);
 }
 
-function selectDim(key) {
-  state.activeDim = key;
-  renderAdmin();
-}
+function selectDim(key) { state.activeDim = key; renderAdmin(); }
 
 function renderDimEditor(key) {
   const dim = state.dims[key];
@@ -663,9 +803,9 @@ function renderDimEditor(key) {
       <h3 style="font-size:14px;font-weight:600;">${dim.label}</h3>
       <span style="font-size:11px;color:var(--text2)">${dim.schema} · ${dim.codes.length} codes</span>
     </div>
-    <div class="codes-grid" id="chips-${key}">${renderChips(key)}</div>
+    <div class="codes-grid">${renderChips(key)}</div>
     <div class="add-code-row">
-      <input type="text" id="new-code-${key}" placeholder="CODE" style="width:90px;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')" onkeydown="if(event.key==='Enter')addCode('${key}')" />
+      <input type="text" id="new-code-${key}" placeholder="code" style="width:100px;" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9]/g,'')" onkeydown="if(event.key==='Enter')addCode('${key}')" />
       <input type="text" id="new-label-${key}" placeholder="Label / name" style="flex:1;" onkeydown="if(event.key==='Enter')addCode('${key}')" />
       <button class="btn btn-primary" onclick="addCode('${key}')">Add</button>
     </div>`;
@@ -678,42 +818,35 @@ function renderChips(key) {
     <div class="code-chip">
       <span class="chip-code">${c.code}</span>
       <span class="chip-label">· ${c.label}</span>
-      <button onclick="removeCode('${key}',${i})" title="Remove">×</button>
+      <button onclick="removeCode('${key}',${i})">×</button>
     </div>`).join('');
 }
 
 function addCode(key) {
   const codeEl = document.getElementById(`new-code-${key}`);
   const labelEl = document.getElementById(`new-label-${key}`);
-  const code = codeEl.value.trim().toUpperCase();
+  const code = codeEl.value.trim().toLowerCase();
   const label = labelEl.value.trim();
   if(!code||!label){ toast('Code and label are both required.'); return; }
   if(state.dims[key].codes.find(c=>c.code===code)){ toast('That code already exists.'); return; }
   state.dims[key].codes.push({code,label});
-  saveDims();
-  codeEl.value=''; labelEl.value='';
+  saveDims(); codeEl.value=''; labelEl.value='';
   renderAdmin();
-  populateMediaSelects();
-  filteredAccounts=[...state.dims.accounts.codes];
-  renderAccounts();
+  filteredAccounts=[...state.dims.accounts.codes]; renderAccounts();
   toast(`Added ${code}`);
 }
 
 function removeCode(key, idx) {
   const c = state.dims[key].codes[idx];
   state.dims[key].codes.splice(idx,1);
-  saveDims();
-  renderAdmin();
-  populateMediaSelects();
-  filteredAccounts=[...state.dims.accounts.codes];
-  renderAccounts();
+  saveDims(); renderAdmin();
+  filteredAccounts=[...state.dims.accounts.codes]; renderAccounts();
   toast(`Removed ${c.code}`);
 }
 
 // ── INIT ──
 filteredAccounts = [...state.dims.accounts.codes];
 renderAccounts();
-populateMediaSelects();
 </script>
 </body>
 </html>
