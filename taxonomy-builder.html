@@ -276,7 +276,7 @@
             <button class="level-btn" id="lvl-ad" onclick="switchLevel('ad')">Ad name</button>
           </div>
 
-          <!-- CAMPAIGN -->
+          <!-- ══ CAMPAIGN ══ -->
           <div id="level-campaign" class="form-area">
             <div class="prev-lbl">Preview — campaign name</div>
             <div class="preview-wrap">
@@ -284,53 +284,101 @@
               <button class="copy-btn" id="copy-campaign" onclick="copyTax('campaign')">Copy</button>
             </div>
             <div class="missing-bar" id="missing-campaign"></div>
-            <div class="field-grid">
-              <div class="field">
-                <label>Stage</label>
-                <select id="camp-stage" onchange="updatePrev('campaign')">
-                  <option value="">—</option>
-                  <option value="tof">TOF</option>
-                  <option value="mof">MOF</option>
-                  <option value="bof">BOF</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Optimization</label>
-                <select id="camp-opt" onchange="updatePrev('campaign')">
-                  <option value="">—</option>
-                  <option value="purchase">Purchase</option>
-                  <option value="traffic">Traffic</option>
-                  <option value="engagement">Engagement</option>
-                  <option value="view">View</option>
-                  <option value="reach">Reach</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Country (Alpha-3)</label>
-                <input type="text" id="camp-country" placeholder="e.g. usa" maxlength="3" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
-                <div class="field-hint">3-letter ISO · lowercase</div>
-              </div>
-              <div class="field">
-                <label>Tactic</label>
-                <select id="camp-tactic" onchange="updatePrev('campaign')">
-                  <option value="">—</option>
-                  <option value="prospecting">Prospecting</option>
-                  <option value="retargeting">Retargeting</option>
-                </select>
-              </div>
-              <div class="field" style="grid-column:span 2;">
-                <label>Campaign name</label>
-                <input type="text" id="camp-name" placeholder="e.g. summersale2025" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
-                <div class="field-hint">lowercase · no spaces</div>
+
+            <!-- DEFAULT campaign fields -->
+            <div id="camp-default">
+              <div class="field-grid">
+                <div class="field">
+                  <label>Stage</label>
+                  <select id="camp-stage" onchange="updatePrev('campaign')">
+                    <option value="">—</option>
+                    <option value="tof">TOF</option>
+                    <option value="mof">MOF</option>
+                    <option value="bof">BOF</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Optimization</label>
+                  <select id="camp-opt" onchange="updatePrev('campaign')">
+                    <option value="">—</option>
+                    <option value="purchase">Purchase</option>
+                    <option value="traffic">Traffic</option>
+                    <option value="engagement">Engagement</option>
+                    <option value="view">View</option>
+                    <option value="reach">Reach</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Country (Alpha-3)</label>
+                  <input type="text" id="camp-country" placeholder="e.g. usa" maxlength="3" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
+                  <div class="field-hint">3-letter ISO · lowercase</div>
+                </div>
+                <div class="field">
+                  <label>Tactic</label>
+                  <select id="camp-tactic" onchange="updatePrev('campaign')">
+                    <option value="">—</option>
+                    <option value="prospecting">Prospecting</option>
+                    <option value="retargeting">Retargeting</option>
+                  </select>
+                </div>
+                <div class="field" style="grid-column:span 2;">
+                  <label>Campaign name</label>
+                  <input type="text" id="camp-name" placeholder="e.g. summersale2025" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
+                  <div class="field-hint">lowercase · no spaces</div>
+                </div>
               </div>
             </div>
+
+            <!-- DESCRIPT campaign fields -->
+            <div id="camp-desc" style="display:none">
+              <div class="field-grid">
+                <div class="field">
+                  <label>Agency</label>
+                  <input type="text" id="desc-camp-agency" placeholder="e.g. inbeat" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
+                  <div class="field-hint">lowercase · no spaces</div>
+                </div>
+                <div class="field">
+                  <label>Product category</label>
+                  <input type="text" id="desc-camp-product" placeholder="e.g. videoediting" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
+                  <div class="field-hint">lowercase · no spaces</div>
+                </div>
+                <div class="field">
+                  <label>Audience</label>
+                  <input type="text" id="desc-camp-audience" placeholder="e.g. creators" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
+                  <div class="field-hint">lowercase · no spaces</div>
+                </div>
+                <div class="field">
+                  <label>Type + Stage</label>
+                  <input type="text" id="desc-camp-typestage" placeholder="e.g. prospecting-tof" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
+                  <div class="field-hint">e.g. prospecting-tof · use - between words</div>
+                </div>
+                <div class="field">
+                  <label>Objective</label>
+                  <select id="desc-camp-obj" onchange="updatePrev('campaign')">
+                    <option value="">—</option>
+                    <option value="purchase">Purchase</option>
+                    <option value="traffic">Traffic</option>
+                    <option value="engagement">Engagement</option>
+                    <option value="view">View</option>
+                    <option value="reach">Reach</option>
+                    <option value="leads">Leads</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Campaign details</label>
+                  <input type="text" id="desc-camp-details" placeholder="e.g. q1-2025" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
+                  <div class="field-hint">lowercase · use - between words</div>
+                </div>
+              </div>
+            </div>
+
             <div class="btn-row">
               <button class="btn btn-primary" onclick="addEntry('campaign')">Add to log</button>
               <button class="btn" onclick="clearMediaForm()">Clear</button>
             </div>
           </div>
 
-          <!-- AD SET -->
+          <!-- ══ AD SET ══ -->
           <div id="level-adset" class="form-area" style="display:none">
             <div class="prev-lbl">Preview — ad set name</div>
             <div class="preview-wrap">
@@ -338,87 +386,132 @@
               <button class="copy-btn" id="copy-adset" onclick="copyTax('adset')">Copy</button>
             </div>
             <div class="missing-bar" id="missing-adset"></div>
-            <div class="field-grid">
-              <div class="field">
-                <label>Event</label>
-                <input type="text" id="adset-event" placeholder="e.g. purchase" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
-                <div class="field-hint">lowercase · no spaces</div>
-              </div>
-              <div class="field">
-                <label>Audience category</label>
-                <select id="adset-audcat" onchange="updatePrev('adset')">
-                  <option value="">—</option>
-                  <option value="interests">Interests</option>
-                  <option value="broad">Broad</option>
-                  <option value="lookalike">Lookalike</option>
-                  <option value="retargeting">Retargeting</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Audience detail</label>
-                <input type="text" id="adset-auddetail" placeholder="e.g. fitness-enthusiasts" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
-                <div class="field-hint">lowercase · use - between words</div>
-              </div>
-              <div class="field">
-                <label>Content naming</label>
-                <input type="text" id="adset-content" placeholder="e.g. ugc-video" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
-                <div class="field-hint">lowercase · use - between words</div>
+
+            <!-- DEFAULT adset fields -->
+            <div id="adset-default">
+              <div class="field-grid">
+                <div class="field">
+                  <label>Event</label>
+                  <input type="text" id="adset-event" placeholder="e.g. purchase" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                  <div class="field-hint">lowercase · no spaces</div>
+                </div>
+                <div class="field">
+                  <label>Audience category</label>
+                  <select id="adset-audcat" onchange="updatePrev('adset')">
+                    <option value="">—</option>
+                    <option value="interests">Interests</option>
+                    <option value="broad">Broad</option>
+                    <option value="lookalike">Lookalike</option>
+                    <option value="retargeting">Retargeting</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Audience detail</label>
+                  <input type="text" id="adset-auddetail" placeholder="e.g. fitness-enthusiasts" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                  <div class="field-hint">lowercase · use - between words</div>
+                </div>
+                <div class="field">
+                  <label>Content naming</label>
+                  <input type="text" id="adset-content" placeholder="e.g. ugc-video" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                  <div class="field-hint">lowercase · use - between words</div>
+                </div>
               </div>
             </div>
+
+            <!-- DESCRIPT adset fields -->
+            <div id="adset-desc" style="display:none">
+              <div class="field-grid">
+                <div class="field">
+                  <label>Objective + category</label>
+                  <input type="text" id="desc-adset-objcat" placeholder="e.g. purchase-retargeting" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                  <div class="field-hint">e.g. purchase-prospecting · use - between words</div>
+                </div>
+                <div class="field">
+                  <label>Audience category</label>
+                  <select id="desc-adset-audcat" onchange="updatePrev('adset')">
+                    <option value="">—</option>
+                    <option value="interests">Interests</option>
+                    <option value="broad">Broad</option>
+                    <option value="lookalike">Lookalike</option>
+                    <option value="retargeting">Retargeting</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Audience detail</label>
+                  <input type="text" id="desc-adset-auddetail" placeholder="e.g. content-creators" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                  <div class="field-hint">lowercase · use - between words</div>
+                </div>
+                <div class="field">
+                  <label>Country</label>
+                  <input type="text" id="desc-adset-country" placeholder="e.g. usa" maxlength="3" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                  <div class="field-hint">3-letter ISO · lowercase</div>
+                </div>
+                <div class="field" style="grid-column:span 2;">
+                  <label>Ad set details</label>
+                  <input type="text" id="desc-adset-details" placeholder="e.g. 18-35-female" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                  <div class="field-hint">lowercase · use - between words</div>
+                </div>
+              </div>
+            </div>
+
             <div class="btn-row">
               <button class="btn btn-primary" onclick="addEntry('adset')">Add to log</button>
               <button class="btn" onclick="clearMediaForm()">Clear</button>
             </div>
           </div>
 
-          <!-- AD NAME -->
+          <!-- ══ AD NAME — uses creative taxonomy ══ -->
           <div id="level-ad" class="form-area" style="display:none">
-            <div class="prev-lbl">Preview — ad name</div>
+            <div class="prev-lbl">Preview — ad name · uses creative taxonomy format</div>
             <div class="preview-wrap">
               <div class="preview" id="prev-ad">— select an account and fill the fields —</div>
               <button class="copy-btn" id="copy-ad" onclick="copyTax('ad')">Copy</button>
             </div>
             <div class="missing-bar" id="missing-ad"></div>
+            <div style="margin-bottom:10px;padding:8px 12px;background:var(--coral-bg);border:0.5px solid var(--coral-mid);border-radius:var(--radius);font-size:11px;color:var(--coral);">
+              Ad name follows the creative asset taxonomy: <strong>inbeat-[client]-sow[###]-delivery[#]-[type]-[creator]-[dimensions]-[variation]</strong>
+            </div>
             <div class="field-grid">
               <div class="field">
-                <label>Product category</label>
-                <input type="text" id="ad-prodcat" placeholder="e.g. skincare" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
-                <div class="field-hint">lowercase · no spaces</div>
+                <label>Client ID code</label>
+                <input type="text" id="ad-client" placeholder="e.g. desc" maxlength="4" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                <div class="field-hint">4 letters · auto-filled from account</div>
               </div>
               <div class="field">
-                <label>Asset type</label>
-                <select id="ad-assettype" onchange="updatePrev('ad')">
+                <label>SOW number</label>
+                <input type="text" id="ad-sow" placeholder="e.g. 001" maxlength="3" oninput="sanitizeDigits(this);updatePrev('ad')" autocomplete="off" />
+                <div class="field-hint">3 digits · e.g. 001</div>
+              </div>
+              <div class="field">
+                <label>Delivery number</label>
+                <input type="text" id="ad-delivery" placeholder="e.g. 1" maxlength="2" oninput="sanitizeDigits(this);updatePrev('ad')" autocomplete="off" />
+                <div class="field-hint">delivery iteration</div>
+              </div>
+              <div class="field">
+                <label>Content type</label>
+                <select id="ad-ctype" onchange="updatePrev('ad')">
                   <option value="">—</option>
-                  <option value="static">Static</option>
-                  <option value="video">Video</option>
-                  <option value="flexible">Flexible</option>
-                  <option value="dynamic">Dynamic</option>
-                  <option value="carousel">Carousel</option>
-                  <option value="catalog">Catalog</option>
+                  <option value="ugc">UGC</option>
+                  <option value="blinkads">Blink Ads</option>
                 </select>
               </div>
               <div class="field">
-                <label>Post type</label>
-                <select id="ad-posttype" onchange="updatePrev('ad')">
+                <label>Creator name</label>
+                <input type="text" id="ad-creator" placeholder="e.g. johndoe" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                <div class="field-hint">lowercase · no spaces</div>
+              </div>
+              <div class="field">
+                <label>Dimensions</label>
+                <select id="ad-size" onchange="updatePrev('ad')">
                   <option value="">—</option>
-                  <option value="whitelisting">Whitelisting</option>
-                  <option value="darkposting">Darkposting</option>
+                  <option value="9:16">9:16</option>
+                  <option value="4:5">4:5</option>
                 </select>
               </div>
-              <div class="field">
-                <label>Handle name</label>
-                <input type="text" id="ad-handle" placeholder="e.g. brandhandle" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
-                <div class="field-hint">lowercase · no spaces</div>
-              </div>
-              <div class="field">
-                <label>Promo</label>
-                <input type="text" id="ad-promo" placeholder="e.g. 20off" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
-                <div class="field-hint">lowercase · no spaces</div>
-              </div>
-              <div class="field">
-                <label>Frame naming</label>
-                <input type="text" id="ad-frame" placeholder="e.g. hook-benefit-cta" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
-                <div class="field-hint">lowercase · use - between words</div>
+              <div class="field" style="grid-column:span 2;">
+                <label>Variation</label>
+                <input type="text" id="ad-variation" placeholder="e.g. v1" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                <div class="field-hint">lowercase · no spaces · e.g. v1, v2</div>
               </div>
             </div>
             <div class="btn-row">
@@ -474,19 +567,34 @@ const FIELD_DEFS = {
     {id:'c-creator',label:'Creator name'},{id:'c-size',label:'Dimensions'},
     {id:'c-variation',label:'Variation'},
   ],
-  campaign:[
-    {id:'camp-stage',label:'Stage'},{id:'camp-opt',label:'Optimization'},
-    {id:'camp-country',label:'Country'},{id:'camp-tactic',label:'Tactic'},
-    {id:'camp-name',label:'Campaign name'},
-  ],
-  adset:[
-    {id:'adset-event',label:'Event'},{id:'adset-audcat',label:'Audience category'},
-    {id:'adset-auddetail',label:'Audience detail'},{id:'adset-content',label:'Content naming'},
-  ],
+  campaign:{
+    default:[
+      {id:'camp-stage',label:'Stage'},{id:'camp-opt',label:'Optimization'},
+      {id:'camp-country',label:'Country'},{id:'camp-tactic',label:'Tactic'},
+      {id:'camp-name',label:'Campaign name'},
+    ],
+    desc:[
+      {id:'desc-camp-agency',label:'Agency'},{id:'desc-camp-product',label:'Product category'},
+      {id:'desc-camp-audience',label:'Audience'},{id:'desc-camp-typestage',label:'Type+Stage'},
+      {id:'desc-camp-obj',label:'Objective'},{id:'desc-camp-details',label:'Campaign details'},
+    ],
+  },
+  adset:{
+    default:[
+      {id:'adset-event',label:'Event'},{id:'adset-audcat',label:'Audience category'},
+      {id:'adset-auddetail',label:'Audience detail'},{id:'adset-content',label:'Content naming'},
+    ],
+    desc:[
+      {id:'desc-adset-objcat',label:'Objective+category'},{id:'desc-adset-audcat',label:'Audience category'},
+      {id:'desc-adset-auddetail',label:'Audience detail'},{id:'desc-adset-country',label:'Country'},
+      {id:'desc-adset-details',label:'Ad set details'},
+    ],
+  },
   ad:[
-    {id:'ad-prodcat',label:'Product category'},{id:'ad-assettype',label:'Asset type'},
-    {id:'ad-posttype',label:'Post type'},{id:'ad-handle',label:'Handle name'},
-    {id:'ad-promo',label:'Promo'},{id:'ad-frame',label:'Frame naming'},
+    {id:'ad-client',label:'Client ID'},{id:'ad-sow',label:'SOW number'},
+    {id:'ad-delivery',label:'Delivery #'},{id:'ad-ctype',label:'Content type'},
+    {id:'ad-creator',label:'Creator name'},{id:'ad-size',label:'Dimensions'},
+    {id:'ad-variation',label:'Variation'},
   ],
 };
 
@@ -609,11 +717,24 @@ function renderAccounts(){
 function selectAcc(code){
   state.selectedAccount=code;
   renderAccounts();
-  // auto-fill client ID from account code (first 4 chars)
+  // auto-fill creative client ID
   const clientEl=document.getElementById('c-client');
   if(clientEl && !clientEl.value) clientEl.value=code.slice(0,4);
+  // auto-fill ad name client ID
+  const adClientEl=document.getElementById('ad-client');
+  if(adClientEl && !adClientEl.value) adClientEl.value=code.slice(0,4);
+  // switch campaign/adset form variant based on account
+  switchMediaVariant(code);
   updatePrev('creative');
   MEDIA_LEVELS.forEach(l=>updatePrev(l));
+}
+function switchMediaVariant(code){
+  const isDesc=code==='desc';
+  ['camp-default','camp-desc','adset-default','adset-desc'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.style.display='none';
+  });
+  document.getElementById(isDesc?'camp-desc':'camp-default').style.display='';
+  document.getElementById(isDesc?'adset-desc':'adset-default').style.display='';
 }
 
 // ── TAXONOMY + MISSING ──
@@ -624,15 +745,32 @@ function buildTaxonomy(schema){
     const sow=gv('c-sow').padStart(3,'0').slice(0,3);
     const delivery=gv('c-delivery');
     parts=['inbeat',gv('c-client'),sow?'sow'+sow:'','delivery'+(delivery||''),gv('c-ctype'),gv('c-creator'),gv('c-size'),gv('c-variation')];
-  } else if(schema==='campaign') parts=[state.selectedAccount,gv('camp-stage'),gv('camp-opt'),gv('camp-country'),gv('camp-tactic'),gv('camp-name')];
-  else if(schema==='adset') parts=[state.selectedAccount,gv('adset-event'),gv('adset-audcat'),gv('adset-auddetail'),gv('adset-content')];
-  else if(schema==='ad') parts=[state.selectedAccount,gv('ad-prodcat'),gv('ad-assettype'),gv('ad-posttype'),gv('ad-handle'),gv('ad-promo'),gv('ad-frame')];
+  } else if(schema==='campaign'){
+    const isDesc=state.selectedAccount==='desc';
+    if(isDesc) parts=[gv('desc-camp-agency'),gv('desc-camp-product'),gv('desc-camp-audience'),gv('desc-camp-typestage'),gv('desc-camp-obj'),gv('desc-camp-details')];
+    else parts=[state.selectedAccount,gv('camp-stage'),gv('camp-opt'),gv('camp-country'),gv('camp-tactic'),gv('camp-name')];
+  } else if(schema==='adset'){
+    const isDesc=state.selectedAccount==='desc';
+    if(isDesc) parts=[gv('desc-adset-objcat'),gv('desc-adset-audcat'),gv('desc-adset-auddetail'),gv('desc-adset-country'),gv('desc-adset-details')];
+    else parts=[state.selectedAccount,gv('adset-event'),gv('adset-audcat'),gv('adset-auddetail'),gv('adset-content')];
+  } else if(schema==='ad'){
+    const sow=gv('ad-sow').padStart(3,'0').slice(0,3);
+    const delivery=gv('ad-delivery');
+    parts=['inbeat',gv('ad-client'),sow?'sow'+sow:'','delivery'+(delivery||''),gv('ad-ctype'),gv('ad-creator'),gv('ad-size'),gv('ad-variation')];
+  }
   const filled=parts.filter(Boolean);
   return filled.length>=2 ? filled.join(SEP) : null;
 }
+function getMediaDefs(schema){
+  const acct=state.selectedAccount;
+  const isDesc=acct==='desc';
+  if(schema==='campaign') return isDesc ? FIELD_DEFS.campaign.desc : FIELD_DEFS.campaign.default;
+  if(schema==='adset')    return isDesc ? FIELD_DEFS.adset.desc    : FIELD_DEFS.adset.default;
+  return FIELD_DEFS[schema]||[];
+}
 function renderMissing(schema){
   const bar=document.getElementById('missing-'+schema); if(!bar) return;
-  const defs=FIELD_DEFS[schema]||[];
+  const defs = (schema==='campaign'||schema==='adset') ? getMediaDefs(schema) : (FIELD_DEFS[schema]||[]);
   const accOk=!!state.selectedAccount;
   let html=`<span class="missing-pill${accOk?' done':''}">account</span>`;
   defs.forEach(f=>{ html+=`<span class="missing-pill${gv(f.id)?' done':''}">${f.label}</span>`; });
@@ -712,8 +850,11 @@ function clearForm(schema){
   }
 }
 function clearMediaForm(){
-  ['camp-stage','camp-opt','camp-tactic','adset-audcat','ad-assettype','ad-posttype'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
-  ['camp-country','camp-name','adset-event','adset-auddetail','adset-content','ad-prodcat','ad-handle','ad-promo','ad-frame'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['camp-stage','camp-opt','camp-tactic','adset-audcat','desc-camp-obj','desc-adset-audcat','ad-ctype','ad-size'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['camp-country','camp-name','adset-event','adset-auddetail','adset-content',
+   'desc-camp-agency','desc-camp-product','desc-camp-audience','desc-camp-typestage','desc-camp-details',
+   'desc-adset-objcat','desc-adset-auddetail','desc-adset-country','desc-adset-details',
+   'ad-client','ad-sow','ad-delivery','ad-creator','ad-variation'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   MEDIA_LEVELS.forEach(l=>updatePrev(l));
 }
 
@@ -773,6 +914,7 @@ function removeCode(key,idx){
 filteredAccounts=[...state.dims.accounts.codes];
 renderAccounts();
 renderLog();
+switchMediaVariant('');
 updatePrev('creative');
 MEDIA_LEVELS.forEach(l=>updatePrev(l));
 </script>
