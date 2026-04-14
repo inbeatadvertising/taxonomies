@@ -206,7 +206,7 @@
         <!-- ── CREATIVE ── -->
         <div id="schema-creative">
           <div class="form-area">
-            <div class="prev-lbl">Preview · inbeat-[client]-sow[###]-delivery[#]-[type]-[creator]-[dimensions]-[variation]</div>
+            <div class="prev-lbl">Preview · inbeat-[client]-sow[###]-d[#]-[type]-[creator]-[dimensions]-[variation]</div>
             <div class="preview-wrap">
               <div class="preview" id="prev-creative">— select an account and fill the fields —</div>
               <button class="copy-btn" id="copy-creative" onclick="copyTax('creative')">Copy</button>
@@ -228,7 +228,7 @@
               <div class="field">
                 <label>Delivery number</label>
                 <input type="text" id="c-delivery" placeholder="e.g. 1" maxlength="2" oninput="sanitizeDigits(this);updatePrev('creative')" autocomplete="off" />
-                <div class="field-hint">delivery iteration · e.g. 1, 2, 3</div>
+                <div class="field-hint">e.g. 1 → shows as d1, 2 → d2</div>
                 <div class="field-error" id="err-delivery"></div>
               </div>
               <div class="field">
@@ -278,7 +278,7 @@
 
           <!-- ══ CAMPAIGN ══ -->
           <div id="level-campaign" class="form-area">
-            <div class="prev-lbl">Preview — campaign name</div>
+            <div class="prev-lbl">Preview — campaign name · inbeat_…</div>
             <div class="preview-wrap">
               <div class="preview" id="prev-campaign">— select an account and fill the fields —</div>
               <button class="copy-btn" id="copy-campaign" onclick="copyTax('campaign')">Copy</button>
@@ -334,8 +334,8 @@
               <div class="field-grid">
                 <div class="field">
                   <label>Agency</label>
-                  <input type="text" id="desc-camp-agency" placeholder="e.g. inbeat" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
-                  <div class="field-hint">lowercase · no spaces</div>
+                  <input type="text" id="desc-camp-agency" value="inbeat" readonly style="opacity:.5;cursor:not-allowed;" />
+                  <div class="field-hint">always inbeat · fixed</div>
                 </div>
                 <div class="field">
                   <label>Product category</label>
@@ -348,9 +348,21 @@
                   <div class="field-hint">lowercase · no spaces</div>
                 </div>
                 <div class="field">
-                  <label>Type + Stage</label>
-                  <input type="text" id="desc-camp-typestage" placeholder="e.g. prospecting-tof" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
-                  <div class="field-hint">e.g. prospecting-tof · use - between words</div>
+                  <label>Type</label>
+                  <select id="desc-camp-type" onchange="updatePrev('campaign')">
+                    <option value="">—</option>
+                    <option value="prospecting">Prospecting</option>
+                    <option value="retargeting">Retargeting</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Stage</label>
+                  <select id="desc-camp-stage" onchange="updatePrev('campaign')">
+                    <option value="">—</option>
+                    <option value="tof">TOF</option>
+                    <option value="mof">MOF</option>
+                    <option value="bof">BOF</option>
+                  </select>
                 </div>
                 <div class="field">
                   <label>Objective</label>
@@ -364,7 +376,7 @@
                     <option value="leads">Leads</option>
                   </select>
                 </div>
-                <div class="field">
+                <div class="field" style="grid-column:span 2;">
                   <label>Campaign details</label>
                   <input type="text" id="desc-camp-details" placeholder="e.g. q1-2025" oninput="sanitizeLower(this);updatePrev('campaign')" autocomplete="off" />
                   <div class="field-hint">lowercase · use - between words</div>
@@ -380,7 +392,7 @@
 
           <!-- ══ AD SET ══ -->
           <div id="level-adset" class="form-area" style="display:none">
-            <div class="prev-lbl">Preview — ad set name</div>
+            <div class="prev-lbl">Preview — ad set name · inbeat_…</div>
             <div class="preview-wrap">
               <div class="preview" id="prev-adset">— select an account and fill the fields —</div>
               <button class="copy-btn" id="copy-adset" onclick="copyTax('adset')">Copy</button>
@@ -413,6 +425,43 @@
                 <div class="field">
                   <label>Content naming</label>
                   <input type="text" id="adset-content" placeholder="e.g. ugc-video" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                  <div class="field-hint">lowercase · use - between words</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- HUROM adset fields -->
+            <div id="adset-huro" style="display:none">
+              <div class="field-grid">
+                <div class="field">
+                  <label>Event</label>
+                  <select id="huro-adset-event" onchange="updatePrev('adset')">
+                    <option value="">—</option>
+                    <option value="purchase">Purchase</option>
+                    <option value="engagement">Engagement</option>
+                    <option value="videoviews">VideoViews</option>
+                    <option value="reach">Reach</option>
+                    <option value="addtocart">AddToCart</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Audience category</label>
+                  <select id="huro-adset-audcat" onchange="updatePrev('adset')">
+                    <option value="">—</option>
+                    <option value="broad">Broad</option>
+                    <option value="interest">Interest</option>
+                    <option value="lal">LAL</option>
+                    <option value="rtg">RTG</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Audience detail</label>
+                  <input type="text" id="huro-adset-auddetail" placeholder="e.g. fitness-25-34" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
+                  <div class="field-hint">lowercase · use - between words</div>
+                </div>
+                <div class="field">
+                  <label>Content naming</label>
+                  <input type="text" id="huro-adset-content" placeholder="e.g. ugc-video" oninput="sanitizeLower(this);updatePrev('adset')" autocomplete="off" />
                   <div class="field-hint">lowercase · use - between words</div>
                 </div>
               </div>
@@ -460,60 +509,168 @@
             </div>
           </div>
 
-          <!-- ══ AD NAME — uses creative taxonomy ══ -->
+          <!-- ══ AD NAME ══ -->
           <div id="level-ad" class="form-area" style="display:none">
-            <div class="prev-lbl">Preview — ad name · uses creative taxonomy format</div>
+            <div class="prev-lbl">Preview — ad name · inbeat_…</div>
             <div class="preview-wrap">
               <div class="preview" id="prev-ad">— select an account and fill the fields —</div>
               <button class="copy-btn" id="copy-ad" onclick="copyTax('ad')">Copy</button>
             </div>
             <div class="missing-bar" id="missing-ad"></div>
-            <div style="margin-bottom:10px;padding:8px 12px;background:var(--coral-bg);border:0.5px solid var(--coral-mid);border-radius:var(--radius);font-size:11px;color:var(--coral);">
-              Ad name follows the creative asset taxonomy: <strong>inbeat-[client]-sow[###]-delivery[#]-[type]-[creator]-[dimensions]-[variation]</strong>
+
+            <!-- DEFAULT ad name: inbeat-platform-productcategory-adtype-post-framename -->
+            <div id="ad-default">
+              <div class="field-grid">
+                <div class="field">
+                  <label>Platform</label>
+                  <select id="ad-platform" onchange="updatePrev('ad')">
+                    <option value="">—</option>
+                    <option value="meta">Meta</option>
+                    <option value="tt">TikTok</option>
+                    <option value="google">Google</option>
+                    <option value="pinterest">Pinterest</option>
+                    <option value="snapchat">Snapchat</option>
+                    <option value="youtube">YouTube</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Product category</label>
+                  <input type="text" id="ad-prodcat" placeholder="e.g. skincare" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                  <div class="field-hint">lowercase · no spaces</div>
+                </div>
+                <div class="field">
+                  <label>Ad type</label>
+                  <select id="ad-type" onchange="updatePrev('ad')">
+                    <option value="">—</option>
+                    <option value="video">Video</option>
+                    <option value="static">Static</option>
+                    <option value="flexible">Flexible</option>
+                    <option value="carousel">Carousel</option>
+                    <option value="catalog">Catalog</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Post</label>
+                  <select id="ad-post" onchange="updatePrev('ad')">
+                    <option value="">—</option>
+                    <option value="dark">Dark</option>
+                    <option value="wl">Whitelisting (WL)</option>
+                  </select>
+                </div>
+                <div class="field" style="grid-column:span 2;">
+                  <label>Frame name</label>
+                  <input type="text" id="ad-frame" placeholder="e.g. hook-benefit-cta" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                  <div class="field-hint">paste the frame naming from the asset · use - between words</div>
+                </div>
+              </div>
             </div>
-            <div class="field-grid">
-              <div class="field">
-                <label>Client ID code</label>
-                <input type="text" id="ad-client" placeholder="e.g. desc" maxlength="4" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
-                <div class="field-hint">4 letters · auto-filled from account</div>
-              </div>
-              <div class="field">
-                <label>SOW number</label>
-                <input type="text" id="ad-sow" placeholder="e.g. 001" maxlength="3" oninput="sanitizeDigits(this);updatePrev('ad')" autocomplete="off" />
-                <div class="field-hint">3 digits · e.g. 001</div>
-              </div>
-              <div class="field">
-                <label>Delivery number</label>
-                <input type="text" id="ad-delivery" placeholder="e.g. 1" maxlength="2" oninput="sanitizeDigits(this);updatePrev('ad')" autocomplete="off" />
-                <div class="field-hint">delivery iteration</div>
-              </div>
-              <div class="field">
-                <label>Content type</label>
-                <select id="ad-ctype" onchange="updatePrev('ad')">
-                  <option value="">—</option>
-                  <option value="ugc">UGC</option>
-                  <option value="blinkads">Blink Ads</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>Creator name</label>
-                <input type="text" id="ad-creator" placeholder="e.g. johndoe" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
-                <div class="field-hint">lowercase · no spaces</div>
-              </div>
-              <div class="field">
-                <label>Dimensions</label>
-                <select id="ad-size" onchange="updatePrev('ad')">
-                  <option value="">—</option>
-                  <option value="9:16">9:16</option>
-                  <option value="4:5">4:5</option>
-                </select>
-              </div>
-              <div class="field" style="grid-column:span 2;">
-                <label>Variation</label>
-                <input type="text" id="ad-variation" placeholder="e.g. v1" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
-                <div class="field-hint">lowercase · no spaces · e.g. v1, v2</div>
+
+            <!-- HUROM ad name: productcategory-adtype-post-handle-promo-framename -->
+            <div id="ad-huro" style="display:none">
+              <div class="field-grid">
+                <div class="field">
+                  <label>Product category</label>
+                  <input type="text" id="huro-ad-prodcat" placeholder="e.g. juicer" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                  <div class="field-hint">lowercase · no spaces</div>
+                </div>
+                <div class="field">
+                  <label>Ad type</label>
+                  <select id="huro-ad-type" onchange="updatePrev('ad')">
+                    <option value="">—</option>
+                    <option value="video">Video</option>
+                    <option value="static">Static</option>
+                    <option value="flexible">Flexible</option>
+                    <option value="carousel">Carousel</option>
+                    <option value="catalog">Catalog</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Post</label>
+                  <select id="huro-ad-post" onchange="updatePrev('ad')">
+                    <option value="">—</option>
+                    <option value="dark">Dark</option>
+                    <option value="wl">Whitelisting (WL)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Handle</label>
+                  <select id="huro-ad-handle" onchange="updatePrev('ad')">
+                    <option value="">—</option>
+                    <option value="huromamerica">HuromAmerica</option>
+                    <option value="anamachado">AnaMachado</option>
+                    <option value="drmontserrat">DrMontserrat</option>
+                    <option value="nataliegolba">NatalieGolba</option>
+                    <option value="thrivenetwork">ThriveNetwork</option>
+                    <option value="nickbosa">NickBosa</option>
+                    <option value="themetabolicrebootmethod">TheMetabolicRebootMethod</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Promo</label>
+                  <select id="huro-ad-promo" onchange="updatePrev('ad')">
+                    <option value="">—</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Frame name</label>
+                  <input type="text" id="huro-ad-frame" placeholder="e.g. hook-benefit-cta" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                  <div class="field-hint">paste the frame naming from the asset</div>
+                </div>
               </div>
             </div>
+
+            <!-- DESC ad name: inbeat-client-sow###-d#-type-creator-dimensions-variation -->
+            <div id="ad-desc" style="display:none">
+              <div style="margin-bottom:10px;padding:8px 12px;background:var(--coral-bg);border:0.5px solid var(--coral-mid);border-radius:var(--radius);font-size:11px;color:var(--coral);">
+                Follows creative taxonomy: <strong>inbeat-[client]-sow[###]-d[#]-[type]-[creator]-[dimensions]-[variation]</strong>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label>Client ID code</label>
+                  <input type="text" id="ad-client" placeholder="e.g. desc" maxlength="4" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                  <div class="field-hint">4 letters · auto-filled</div>
+                </div>
+                <div class="field">
+                  <label>SOW number</label>
+                  <input type="text" id="ad-sow" placeholder="e.g. 001" maxlength="3" oninput="sanitizeDigits(this);updatePrev('ad')" autocomplete="off" />
+                  <div class="field-hint">3 digits · e.g. 001</div>
+                </div>
+                <div class="field">
+                  <label>Delivery number</label>
+                  <input type="text" id="ad-delivery" placeholder="e.g. 1" maxlength="2" oninput="sanitizeDigits(this);updatePrev('ad')" autocomplete="off" />
+                  <div class="field-hint">e.g. 1 → shows as d1</div>
+                </div>
+                <div class="field">
+                  <label>Content type</label>
+                  <select id="ad-ctype" onchange="updatePrev('ad')">
+                    <option value="">—</option>
+                    <option value="ugc">UGC</option>
+                    <option value="blinkads">Blink Ads</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Creator name</label>
+                  <input type="text" id="ad-creator" placeholder="e.g. johndoe" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                  <div class="field-hint">lowercase · no spaces</div>
+                </div>
+                <div class="field">
+                  <label>Dimensions</label>
+                  <select id="ad-size" onchange="updatePrev('ad')">
+                    <option value="">—</option>
+                    <option value="9:16">9:16</option>
+                    <option value="4:5">4:5</option>
+                  </select>
+                </div>
+                <div class="field" style="grid-column:span 2;">
+                  <label>Variation</label>
+                  <input type="text" id="ad-variation" placeholder="e.g. v1" oninput="sanitizeLower(this);updatePrev('ad')" autocomplete="off" />
+                  <div class="field-hint">lowercase · no spaces · e.g. v1, v2</div>
+                </div>
+              </div>
+            </div>
+
             <div class="btn-row">
               <button class="btn btn-primary" onclick="addEntry('ad')">Add to log</button>
               <button class="btn" onclick="clearMediaForm()">Clear</button>
@@ -575,8 +732,9 @@ const FIELD_DEFS = {
     ],
     desc:[
       {id:'desc-camp-agency',label:'Agency'},{id:'desc-camp-product',label:'Product category'},
-      {id:'desc-camp-audience',label:'Audience'},{id:'desc-camp-typestage',label:'Type+Stage'},
-      {id:'desc-camp-obj',label:'Objective'},{id:'desc-camp-details',label:'Campaign details'},
+      {id:'desc-camp-audience',label:'Audience'},{id:'desc-camp-type',label:'Type'},
+      {id:'desc-camp-stage',label:'Stage'},{id:'desc-camp-obj',label:'Objective'},
+      {id:'desc-camp-details',label:'Campaign details'},
     ],
   },
   adset:{
@@ -584,18 +742,34 @@ const FIELD_DEFS = {
       {id:'adset-event',label:'Event'},{id:'adset-audcat',label:'Audience category'},
       {id:'adset-auddetail',label:'Audience detail'},{id:'adset-content',label:'Content naming'},
     ],
+    huro:[
+      {id:'huro-adset-event',label:'Event'},{id:'huro-adset-audcat',label:'Audience category'},
+      {id:'huro-adset-auddetail',label:'Audience detail'},{id:'huro-adset-content',label:'Content naming'},
+    ],
     desc:[
       {id:'desc-adset-objcat',label:'Objective+category'},{id:'desc-adset-audcat',label:'Audience category'},
       {id:'desc-adset-auddetail',label:'Audience detail'},{id:'desc-adset-country',label:'Country'},
       {id:'desc-adset-details',label:'Ad set details'},
     ],
   },
-  ad:[
-    {id:'ad-client',label:'Client ID'},{id:'ad-sow',label:'SOW number'},
-    {id:'ad-delivery',label:'Delivery #'},{id:'ad-ctype',label:'Content type'},
-    {id:'ad-creator',label:'Creator name'},{id:'ad-size',label:'Dimensions'},
-    {id:'ad-variation',label:'Variation'},
-  ],
+  ad:{
+    default:[
+      {id:'ad-platform',label:'Platform'},{id:'ad-prodcat',label:'Product category'},
+      {id:'ad-type',label:'Ad type'},{id:'ad-post',label:'Post'},
+      {id:'ad-frame',label:'Frame name'},
+    ],
+    huro:[
+      {id:'huro-ad-prodcat',label:'Product category'},{id:'huro-ad-type',label:'Ad type'},
+      {id:'huro-ad-post',label:'Post'},{id:'huro-ad-handle',label:'Handle'},
+      {id:'huro-ad-promo',label:'Promo'},{id:'huro-ad-frame',label:'Frame name'},
+    ],
+    desc:[
+      {id:'ad-client',label:'Client ID'},{id:'ad-sow',label:'SOW number'},
+      {id:'ad-delivery',label:'Delivery #'},{id:'ad-ctype',label:'Content type'},
+      {id:'ad-creator',label:'Creator name'},{id:'ad-size',label:'Dimensions'},
+      {id:'ad-variation',label:'Variation'},
+    ],
+  },
 };
 
 const state = {
@@ -729,50 +903,68 @@ function selectAcc(code){
   MEDIA_LEVELS.forEach(l=>updatePrev(l));
 }
 function switchMediaVariant(code){
-  const isDesc=code==='desc';
-  ['camp-default','camp-desc','adset-default','adset-desc'].forEach(id=>{
+  const v=getAccountVariant(code);
+  ['camp-default','camp-desc','adset-default','adset-huro','adset-desc','ad-default','ad-huro','ad-desc'].forEach(id=>{
     const el=document.getElementById(id); if(el) el.style.display='none';
   });
-  document.getElementById(isDesc?'camp-desc':'camp-default').style.display='';
-  document.getElementById(isDesc?'adset-desc':'adset-default').style.display='';
+  document.getElementById(v==='desc'?'camp-desc':'camp-default').style.display='';
+  document.getElementById(v==='desc'?'adset-desc':v==='huro'?'adset-huro':'adset-default').style.display='';
+  document.getElementById(v==='desc'?'ad-desc':v==='huro'?'ad-huro':'ad-default').style.display='';
 }
 
 // ── TAXONOMY + MISSING ──
 function buildTaxonomy(schema){
   if(!state.selectedAccount) return null;
+  const isMedia = ['campaign','adset','ad'].includes(schema);
+  const JOIN = isMedia ? '_' : '-';
   let parts=[];
   if(schema==='creative'){
     const sow=gv('c-sow').padStart(3,'0').slice(0,3);
     const delivery=gv('c-delivery');
-    parts=['inbeat',gv('c-client'),sow?'sow'+sow:'','delivery'+(delivery||''),gv('c-ctype'),gv('c-creator'),gv('c-size'),gv('c-variation')];
+    parts=['inbeat',gv('c-client'),sow?'sow'+sow:'',delivery?'d'+delivery:'',gv('c-ctype'),gv('c-creator'),gv('c-size'),gv('c-variation')];
   } else if(schema==='campaign'){
-    const isDesc=state.selectedAccount==='desc';
-    if(isDesc) parts=[gv('desc-camp-agency'),gv('desc-camp-product'),gv('desc-camp-audience'),gv('desc-camp-typestage'),gv('desc-camp-obj'),gv('desc-camp-details')];
-    else parts=[state.selectedAccount,gv('camp-stage'),gv('camp-opt'),gv('camp-country'),gv('camp-tactic'),gv('camp-name')];
+    const v=getAccountVariant(state.selectedAccount);
+    if(v==='desc') parts=['inbeat',gv('desc-camp-product'),gv('desc-camp-audience'),gv('desc-camp-type'),gv('desc-camp-stage'),gv('desc-camp-obj'),gv('desc-camp-details')];
+    else parts=['inbeat',gv('camp-stage'),gv('camp-opt'),gv('camp-country'),gv('camp-tactic'),gv('camp-name')];
   } else if(schema==='adset'){
-    const isDesc=state.selectedAccount==='desc';
-    if(isDesc) parts=[gv('desc-adset-objcat'),gv('desc-adset-audcat'),gv('desc-adset-auddetail'),gv('desc-adset-country'),gv('desc-adset-details')];
-    else parts=[state.selectedAccount,gv('adset-event'),gv('adset-audcat'),gv('adset-auddetail'),gv('adset-content')];
+    const v=getAccountVariant(state.selectedAccount);
+    if(v==='desc') parts=['inbeat',gv('desc-adset-objcat'),gv('desc-adset-audcat'),gv('desc-adset-auddetail'),gv('desc-adset-country'),gv('desc-adset-details')];
+    else if(v==='huro') parts=['inbeat',gv('huro-adset-event'),gv('huro-adset-audcat'),gv('huro-adset-auddetail'),gv('huro-adset-content')];
+    else parts=['inbeat',gv('adset-event'),gv('adset-audcat'),gv('adset-auddetail'),gv('adset-content')];
   } else if(schema==='ad'){
-    const sow=gv('ad-sow').padStart(3,'0').slice(0,3);
-    const delivery=gv('ad-delivery');
-    parts=['inbeat',gv('ad-client'),sow?'sow'+sow:'','delivery'+(delivery||''),gv('ad-ctype'),gv('ad-creator'),gv('ad-size'),gv('ad-variation')];
+    const v=getAccountVariant(state.selectedAccount);
+    if(v==='huro'){
+      parts=['inbeat',gv('huro-ad-prodcat'),gv('huro-ad-type'),gv('huro-ad-post'),gv('huro-ad-handle'),gv('huro-ad-promo'),gv('huro-ad-frame')];
+    } else if(v==='desc'){
+      const sow=gv('ad-sow').padStart(3,'0').slice(0,3);
+      const delivery=gv('ad-delivery');
+      parts=['inbeat',gv('ad-client'),sow?'sow'+sow:'',delivery?'d'+delivery:'',gv('ad-ctype'),gv('ad-creator'),gv('ad-size'),gv('ad-variation')];
+    } else {
+      parts=['inbeat',gv('ad-platform'),gv('ad-prodcat'),gv('ad-type'),gv('ad-post'),gv('ad-frame')];
+    }
   }
   const filled=parts.filter(Boolean);
-  return filled.length>=2 ? filled.join(SEP) : null;
+  return filled.length>=2 ? filled.join(JOIN) : null;
+}
+function getAccountVariant(acct){
+  if(acct==='desc') return 'desc';
+  if(acct==='huro') return 'huro';
+  return 'default';
 }
 function getMediaDefs(schema){
-  const acct=state.selectedAccount;
-  const isDesc=acct==='desc';
-  if(schema==='campaign') return isDesc ? FIELD_DEFS.campaign.desc : FIELD_DEFS.campaign.default;
-  if(schema==='adset')    return isDesc ? FIELD_DEFS.adset.desc    : FIELD_DEFS.adset.default;
+  const v=getAccountVariant(state.selectedAccount);
+  if(schema==='campaign') return (FIELD_DEFS.campaign[v]||FIELD_DEFS.campaign.default);
+  if(schema==='adset')    return (FIELD_DEFS.adset[v]||FIELD_DEFS.adset.default);
+  if(schema==='ad')       return (FIELD_DEFS.ad[v]||FIELD_DEFS.ad.default);
   return FIELD_DEFS[schema]||[];
 }
 function renderMissing(schema){
   const bar=document.getElementById('missing-'+schema); if(!bar) return;
-  const defs = (schema==='campaign'||schema==='adset') ? getMediaDefs(schema) : (FIELD_DEFS[schema]||[]);
+  const isMedia=['campaign','adset','ad'].includes(schema);
+  const defs = isMedia ? getMediaDefs(schema) : (FIELD_DEFS[schema]||[]);
   const accOk=!!state.selectedAccount;
-  let html=`<span class="missing-pill${accOk?' done':''}">account</span>`;
+  const firstLabel = isMedia ? 'inbeat' : 'account';
+  let html=`<span class="missing-pill${accOk?' done':''}">${firstLabel}</span>`;
   defs.forEach(f=>{ html+=`<span class="missing-pill${gv(f.id)?' done':''}">${f.label}</span>`; });
   bar.innerHTML=html;
 }
@@ -850,10 +1042,17 @@ function clearForm(schema){
   }
 }
 function clearMediaForm(){
-  ['camp-stage','camp-opt','camp-tactic','adset-audcat','desc-camp-obj','desc-adset-audcat','ad-ctype','ad-size'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['camp-stage','camp-opt','camp-tactic','adset-audcat',
+   'desc-camp-obj','desc-camp-type','desc-camp-stage','desc-adset-audcat',
+   'huro-adset-event','huro-adset-audcat',
+   'huro-ad-type','huro-ad-post','huro-ad-handle','huro-ad-promo',
+   'ad-platform','ad-type','ad-post','ad-ctype','ad-size'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   ['camp-country','camp-name','adset-event','adset-auddetail','adset-content',
-   'desc-camp-agency','desc-camp-product','desc-camp-audience','desc-camp-typestage','desc-camp-details',
+   'desc-camp-product','desc-camp-audience','desc-camp-details',
    'desc-adset-objcat','desc-adset-auddetail','desc-adset-country','desc-adset-details',
+   'huro-adset-auddetail','huro-adset-content',
+   'huro-ad-prodcat','huro-ad-frame',
+   'ad-prodcat','ad-frame',
    'ad-client','ad-sow','ad-delivery','ad-creator','ad-variation'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   MEDIA_LEVELS.forEach(l=>updatePrev(l));
 }
