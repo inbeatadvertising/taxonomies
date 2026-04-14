@@ -206,7 +206,7 @@
         <!-- ── CREATIVE ── -->
         <div id="schema-creative">
           <div class="form-area">
-            <div class="prev-lbl">Preview</div>
+            <div class="prev-lbl">Preview · inbeat-[client]-sow[###]-delivery[#]-[type]-[creator]-[dimensions]-[variation]</div>
             <div class="preview-wrap">
               <div class="preview" id="prev-creative">— select an account and fill the fields —</div>
               <button class="copy-btn" id="copy-creative" onclick="copyTax('creative')">Copy</button>
@@ -214,10 +214,22 @@
             <div class="missing-bar" id="missing-creative"></div>
             <div class="field-grid">
               <div class="field">
-                <label>SOW name</label>
-                <input type="text" id="c-sow" placeholder="e.g. sow1" oninput="sanitizeLower(this);updatePrev('creative')" autocomplete="off" />
-                <div class="field-hint">lowercase · no spaces</div>
+                <label>Client ID code</label>
+                <input type="text" id="c-client" placeholder="e.g. oura" maxlength="4" oninput="sanitizeLower(this);updatePrev('creative')" autocomplete="off" />
+                <div class="field-hint">4 letters · auto-filled from account selection</div>
+                <div class="field-error" id="err-client"></div>
+              </div>
+              <div class="field">
+                <label>SOW number</label>
+                <input type="text" id="c-sow" placeholder="e.g. 001" maxlength="3" oninput="sanitizeDigits(this);updatePrev('creative')" autocomplete="off" />
+                <div class="field-hint">3 digits only · e.g. 001, 012, 123</div>
                 <div class="field-error" id="err-sow"></div>
+              </div>
+              <div class="field">
+                <label>Delivery number</label>
+                <input type="text" id="c-delivery" placeholder="e.g. 1" maxlength="2" oninput="sanitizeDigits(this);updatePrev('creative')" autocomplete="off" />
+                <div class="field-hint">delivery iteration · e.g. 1, 2, 3</div>
+                <div class="field-error" id="err-delivery"></div>
               </div>
               <div class="field">
                 <label>Content type</label>
@@ -234,24 +246,18 @@
                 <div class="field-error" id="err-creator"></div>
               </div>
               <div class="field">
-                <label>Asset name</label>
-                <input type="text" id="c-asset" placeholder="e.g. summerlaunch" oninput="sanitizeLower(this);updatePrev('creative')" autocomplete="off" />
-                <div class="field-hint">lowercase · no spaces</div>
-                <div class="field-error" id="err-asset"></div>
-              </div>
-              <div class="field">
-                <label>Size</label>
+                <label>Dimensions</label>
                 <select id="c-size" onchange="updatePrev('creative')">
                   <option value="">—</option>
                   <option value="9:16">9:16</option>
                   <option value="4:5">4:5</option>
                 </select>
               </div>
-              <div class="field">
-                <label>Creative details</label>
-                <input type="text" id="c-details" placeholder="e.g. hook-price" oninput="sanitizeLower(this);updatePrev('creative')" autocomplete="off" />
-                <div class="field-hint">lowercase · use - between words</div>
-                <div class="field-error" id="err-details"></div>
+              <div class="field" style="grid-column:span 2;">
+                <label>Variation</label>
+                <input type="text" id="c-variation" placeholder="e.g. v1" oninput="sanitizeLower(this);updatePrev('creative')" autocomplete="off" />
+                <div class="field-hint">lowercase · no spaces · e.g. v1, v2, hookprice</div>
+                <div class="field-error" id="err-variation"></div>
               </div>
             </div>
             <div class="btn-row">
@@ -463,9 +469,10 @@ let activeLevel = 'campaign';
 
 const FIELD_DEFS = {
   creative:[
-    {id:'c-sow',label:'SOW name'},{id:'c-ctype',label:'Content type'},
-    {id:'c-creator',label:'Creator name'},{id:'c-asset',label:'Asset name'},
-    {id:'c-size',label:'Size'},{id:'c-details',label:'Creative details'},
+    {id:'c-client',label:'Client ID'},{id:'c-sow',label:'SOW number'},
+    {id:'c-delivery',label:'Delivery #'},{id:'c-ctype',label:'Content type'},
+    {id:'c-creator',label:'Creator name'},{id:'c-size',label:'Dimensions'},
+    {id:'c-variation',label:'Variation'},
   ],
   campaign:[
     {id:'camp-stage',label:'Stage'},{id:'camp-opt',label:'Optimization'},
@@ -534,6 +541,7 @@ function toast(msg, dur=2000){
   setTimeout(()=>el.classList.remove('show'), dur);
 }
 function sanitizeLower(input){ input.value=input.value.toLowerCase().replace(/[^a-z0-9._-]/g,''); }
+function sanitizeDigits(input){ input.value=input.value.replace(/[^0-9]/g,''); }
 function gv(id){ return (document.getElementById(id)?.value||'').trim().toLowerCase(); }
 
 // ── COPY ──
@@ -601,6 +609,9 @@ function renderAccounts(){
 function selectAcc(code){
   state.selectedAccount=code;
   renderAccounts();
+  // auto-fill client ID from account code (first 4 chars)
+  const clientEl=document.getElementById('c-client');
+  if(clientEl && !clientEl.value) clientEl.value=code.slice(0,4);
   updatePrev('creative');
   MEDIA_LEVELS.forEach(l=>updatePrev(l));
 }
@@ -609,8 +620,11 @@ function selectAcc(code){
 function buildTaxonomy(schema){
   if(!state.selectedAccount) return null;
   let parts=[];
-  if(schema==='creative') parts=[state.selectedAccount,gv('c-sow'),gv('c-ctype'),gv('c-creator'),gv('c-asset'),gv('c-size'),gv('c-details')];
-  else if(schema==='campaign') parts=[state.selectedAccount,gv('camp-stage'),gv('camp-opt'),gv('camp-country'),gv('camp-tactic'),gv('camp-name')];
+  if(schema==='creative'){
+    const sow=gv('c-sow').padStart(3,'0').slice(0,3);
+    const delivery=gv('c-delivery');
+    parts=['inbeat',gv('c-client'),sow?'sow'+sow:'','delivery'+(delivery||''),gv('c-ctype'),gv('c-creator'),gv('c-size'),gv('c-variation')];
+  } else if(schema==='campaign') parts=[state.selectedAccount,gv('camp-stage'),gv('camp-opt'),gv('camp-country'),gv('camp-tactic'),gv('camp-name')];
   else if(schema==='adset') parts=[state.selectedAccount,gv('adset-event'),gv('adset-audcat'),gv('adset-auddetail'),gv('adset-content')];
   else if(schema==='ad') parts=[state.selectedAccount,gv('ad-prodcat'),gv('ad-assettype'),gv('ad-posttype'),gv('ad-handle'),gv('ad-promo'),gv('ad-frame')];
   const filled=parts.filter(Boolean);
@@ -637,7 +651,16 @@ function addEntry(schema){
   const tax=buildTaxonomy(schema);
   if(!tax){ toast('Select an account and at least one field.'); return; }
   if(schema==='creative'){
-    for(const[id,errId]of[['c-sow','err-sow'],['c-creator','err-creator'],['c-asset','err-asset'],['c-details','err-details']]){
+    // validate client ID: exactly 4 letters
+    const client=gv('c-client');
+    if(client && client.length!==4){ document.getElementById('err-client').textContent='Must be exactly 4 letters.'; return; }
+    document.getElementById('err-client').textContent='';
+    // validate SOW: exactly 3 digits
+    const sowVal=gv('c-sow');
+    if(sowVal && !/^\d{3}$/.test(sowVal)){ document.getElementById('err-sow').textContent='Must be exactly 3 digits (e.g. 001).'; return; }
+    document.getElementById('err-sow').textContent='';
+    // validate free-text fields
+    for(const[id,errId]of[['c-creator','err-creator'],['c-variation','err-variation']]){
       const v=gv(id);
       if(v&&/[A-Z\s]/.test(v)){ document.getElementById(errId).textContent='No uppercase or spaces.'; return; }
       document.getElementById(errId).textContent='';
@@ -683,8 +706,8 @@ function clearLog(){
 function clearForm(schema){
   if(schema==='creative'){
     ['c-ctype','c-size'].forEach(id=>document.getElementById(id).value='');
-    ['c-sow','c-creator','c-asset','c-details'].forEach(id=>document.getElementById(id).value='');
-    ['err-sow','err-creator','err-asset','err-details'].forEach(id=>document.getElementById(id).textContent='');
+    ['c-client','c-sow','c-delivery','c-creator','c-variation'].forEach(id=>document.getElementById(id).value='');
+    ['err-client','err-sow','err-delivery','err-creator','err-variation'].forEach(id=>document.getElementById(id).textContent='');
     updatePrev('creative');
   }
 }
