@@ -135,6 +135,7 @@
   .log-badge.campaign{background:var(--blue-bg);color:var(--blue);}
   .log-badge.adset{background:var(--purple-bg);color:var(--purple);}
   .log-badge.ad{background:var(--teal-bg);color:var(--teal);}
+  .log-badge.utm{background:var(--purple-bg);color:var(--purple);}
   .log-time{font-size:10px;color:var(--text3);white-space:nowrap;flex-shrink:0;}
   .log-copy{padding:3px 9px;font-size:10px;font-weight:500;border-radius:5px;cursor:pointer;border:0.5px solid var(--border2);background:var(--bg);color:var(--text2);font-family:inherit;flex-shrink:0;transition:all .15s;}
   .log-copy:hover{background:var(--bg2);}
@@ -165,6 +166,24 @@
   #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--text);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:12px;font-weight:500;z-index:999;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap;}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
+  /* ── ANALYTICS ── */
+  .utm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .utm-panel{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+  .utm-param-hd{padding:10px 16px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:10px;}
+  .utm-param-name{font-size:12px;font-weight:700;font-family:var(--mono);flex:1;}
+  .utm-param-purpose{font-size:11px;color:var(--text2);}
+  .utm-stripe{width:4px;height:28px;border-radius:2px;flex-shrink:0;}
+  .utm-form{padding:14px 16px;}
+  .utm-result-wrap{margin-top:14px;border-top:0.5px solid var(--border);padding-top:14px;}
+  .utm-result-lbl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:6px;}
+  .utm-url-wrap{position:relative;}
+  .utm-url-box{width:100%;padding:9px 44px 9px 12px;font-family:var(--mono);font-size:11px;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);color:var(--text2);word-break:break-all;min-height:38px;line-height:1.6;}
+  .utm-url-box.valid{border-color:var(--green);color:var(--green);font-weight:500;}
+  .utm-full-wrap{margin-top:14px;padding:12px 16px;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);}
+  .utm-full-lbl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);margin-bottom:6px;}
+  .utm-full-url{font-family:var(--mono);font-size:11px;color:var(--text);word-break:break-all;line-height:1.7;}
+  .utm-full-url.has-url{color:var(--green);}
+
   @media(max-width:680px){
     .grid,.admin-grid{grid-template-columns:1fr;}
     .main{padding:12px 14px;}
@@ -179,6 +198,7 @@
   <span class="agency">Agency Tool</span>
   <div class="tab-row">
     <button class="tab active" onclick="switchView('builder',this)">Builder</button>
+    <button class="tab" onclick="switchView('analytics',this)">Analytics</button>
     <button class="tab" onclick="switchView('admin',this)">Admin</button>
   </div>
 </div>
@@ -709,6 +729,191 @@
     </div>
   </div>
 
+  <!-- ── ANALYTICS / UTM BUILDER ── -->
+  <div class="view" id="view-analytics">
+
+    <!-- BASE URL -->
+    <div class="panel" style="margin-bottom:14px;">
+      <div style="padding:14px 16px;">
+        <div class="prev-lbl" style="margin-bottom:6px;">Base URL</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="text" id="utm-base-url" placeholder="https://yoursite.com/page" oninput="updateUtmPreview()" style="flex:1;padding:7px 10px;font-size:12px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);color:var(--text);font-family:var(--mono);" />
+          <button class="btn" onclick="clearUtm()">Clear all</button>
+          <button class="btn btn-primary" onclick="copyUtmFull()">Copy full URL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- UTM PARAMS GRID -->
+    <div class="utm-grid">
+
+      <!-- UTM_SOURCE -->
+      <div class="utm-panel">
+        <div class="utm-param-hd">
+          <div class="utm-stripe" style="background:#3b82f6;"></div>
+          <div>
+            <div class="utm-param-name">utm_source</div>
+            <div class="utm-param-purpose">Traffic source platform</div>
+          </div>
+        </div>
+        <div class="utm-form">
+          <div class="field">
+            <label>Source</label>
+            <select id="utm-source" onchange="updateUtmPreview()">
+              <option value="">—</option>
+              <option value="facebook">facebook</option>
+              <option value="instagram">instagram</option>
+              <option value="tiktok">tiktok</option>
+            </select>
+          </div>
+          <div class="utm-result-wrap">
+            <div class="utm-result-lbl">Preview</div>
+            <div class="utm-url-wrap">
+              <div class="utm-url-box" id="prev-utm-source">utm_source=—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UTM_MEDIUM -->
+      <div class="utm-panel">
+        <div class="utm-param-hd">
+          <div class="utm-stripe" style="background:#10b981;"></div>
+          <div>
+            <div class="utm-param-name">utm_medium</div>
+            <div class="utm-param-purpose">Delivery method</div>
+          </div>
+        </div>
+        <div class="utm-form">
+          <div class="field">
+            <label>Medium</label>
+            <select id="utm-medium" onchange="updateUtmPreview()">
+              <option value="">—</option>
+              <option value="paid_social">paid_social</option>
+              <option value="influencer">influencer</option>
+              <option value="paid_influencer">paid_influencer</option>
+            </select>
+          </div>
+          <div class="utm-result-wrap">
+            <div class="utm-result-lbl">Preview</div>
+            <div class="utm-url-wrap">
+              <div class="utm-url-box" id="prev-utm-medium">utm_medium=—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UTM_CAMPAIGN -->
+      <div class="utm-panel">
+        <div class="utm-param-hd">
+          <div class="utm-stripe" style="background:#f59e0b;"></div>
+          <div>
+            <div class="utm-param-name">utm_campaign</div>
+            <div class="utm-param-purpose">Campaign name + funnel</div>
+          </div>
+        </div>
+        <div class="utm-form">
+          <div class="field-grid" style="margin-bottom:10px;">
+            <div class="field">
+              <label>Campaign name</label>
+              <input type="text" id="utm-campaign-name" placeholder="e.g. champion" oninput="sanitizeLower(this);updateUtmPreview()" autocomplete="off" />
+              <div class="field-hint">e.g. champion, vets, proviablelunch</div>
+            </div>
+            <div class="field">
+              <label>Funnel stage (paid only)</label>
+              <select id="utm-campaign-funnel" onchange="updateUtmPreview()">
+                <option value="">— organic / skip —</option>
+                <option value="tof">tof</option>
+                <option value="mof">mof</option>
+                <option value="bof">bof</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:span 2;">
+              <label>Objective (paid only)</label>
+              <select id="utm-campaign-obj" onchange="updateUtmPreview()">
+                <option value="">— organic / skip —</option>
+                <option value="purchase">purchase</option>
+                <option value="traffic">traffic</option>
+                <option value="engagement">engagement</option>
+                <option value="reach">reach</option>
+                <option value="videoviews">videoviews</option>
+                <option value="leads">leads</option>
+              </select>
+            </div>
+          </div>
+          <div class="utm-result-wrap">
+            <div class="utm-result-lbl">Preview</div>
+            <div class="utm-url-wrap">
+              <div class="utm-url-box" id="prev-utm-campaign">utm_campaign=—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UTM_CONTENT -->
+      <div class="utm-panel">
+        <div class="utm-param-hd">
+          <div class="utm-stripe" style="background:#8b5cf6;"></div>
+          <div>
+            <div class="utm-param-name">utm_content</div>
+            <div class="utm-param-purpose">Asset identifier</div>
+          </div>
+        </div>
+        <div class="utm-form">
+          <div class="field-grid" style="margin-bottom:10px;">
+            <div class="field">
+              <label>Asset type</label>
+              <select id="utm-asset-type" onchange="updateUtmPreview()">
+                <option value="">—</option>
+                <option value="video">video</option>
+                <option value="static">static</option>
+                <option value="carousel">carousel</option>
+                <option value="ugc">ugc</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Content type</label>
+              <select id="utm-content-type" onchange="updateUtmPreview()">
+                <option value="">—</option>
+                <option value="ugc">ugc</option>
+                <option value="blinkads">blinkads</option>
+                <option value="organic">organic</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Creator name</label>
+              <input type="text" id="utm-creator" placeholder="e.g. johndoe" oninput="sanitizeLower(this);updateUtmPreview()" autocomplete="off" />
+              <div class="field-hint">lowercase · no spaces</div>
+            </div>
+            <div class="field">
+              <label>Hook #</label>
+              <input type="text" id="utm-hook" placeholder="e.g. 1" oninput="sanitizeLower(this);updateUtmPreview()" autocomplete="off" />
+              <div class="field-hint">hook number or label</div>
+            </div>
+          </div>
+          <div class="utm-result-wrap">
+            <div class="utm-result-lbl">Preview · ib_assettype_contenttype_creatorname_hook#</div>
+            <div class="utm-url-wrap">
+              <div class="utm-url-box" id="prev-utm-content">utm_content=—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FULL URL PREVIEW -->
+    <div class="utm-full-wrap" style="margin-top:14px;">
+      <div class="utm-full-lbl">Full URL with UTM parameters</div>
+      <div class="utm-full-url" id="utm-full-preview">— fill in the base URL and parameters above —</div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn btn-primary" onclick="copyUtmFull()" id="btn-copy-utm">Copy full URL</button>
+        <button class="btn" onclick="addUtmToLog()">Add to log</button>
+      </div>
+    </div>
+
+  </div>
+
 </div>
 <div id="toast"></div>
 
@@ -1107,6 +1312,90 @@ function removeCode(key,idx){
   state.dims[key].codes.splice(idx,1);
   saveDims(); renderAdmin(); filteredAccounts=[...state.dims.accounts.codes]; renderAccounts();
   toast(`Removed ${c.code}`);
+}
+
+// ── UTM BUILDER ──
+function utmGv(id){ return (document.getElementById(id)?.value||'').trim(); }
+
+function buildUtmContent(){
+  const parts=['ib', utmGv('utm-asset-type'), utmGv('utm-content-type'), utmGv('utm-creator'), utmGv('utm-hook') ? utmGv('utm-hook') : ''].filter(Boolean);
+  return parts.length > 1 ? parts.join('_').toLowerCase() : '';
+}
+
+function buildUtmCampaign(){
+  const name=utmGv('utm-campaign-name').toLowerCase();
+  const funnel=utmGv('utm-campaign-funnel').toLowerCase();
+  const obj=utmGv('utm-campaign-obj').toLowerCase();
+  if(!name) return '';
+  let val=name;
+  if(funnel||obj) val+='_'+(funnel||'')+(obj?'_'+obj:'');
+  return val;
+}
+
+function updateUtmPreview(){
+  const source=utmGv('utm-source').toLowerCase();
+  const medium=utmGv('utm-medium').toLowerCase();
+  const campaign=buildUtmCampaign();
+  const content=buildUtmContent();
+
+  const srcEl=document.getElementById('prev-utm-source');
+  const medEl=document.getElementById('prev-utm-medium');
+  const campEl=document.getElementById('prev-utm-campaign');
+  const contEl=document.getElementById('prev-utm-content');
+
+  srcEl.textContent  = source   ? 'utm_source='   + source   : 'utm_source=—';
+  medEl.textContent  = medium   ? 'utm_medium='   + medium   : 'utm_medium=—';
+  campEl.textContent = campaign ? 'utm_campaign=' + campaign : 'utm_campaign=—';
+  contEl.textContent = content  ? 'utm_content='  + content  : 'utm_content=—';
+
+  srcEl.className  = 'utm-url-box' + (source   ? ' valid' : '');
+  medEl.className  = 'utm-url-box' + (medium   ? ' valid' : '');
+  campEl.className = 'utm-url-box' + (campaign ? ' valid' : '');
+  contEl.className = 'utm-url-box' + (content  ? ' valid' : '');
+
+  // full URL
+  const base=utmGv('utm-base-url');
+  const fullEl=document.getElementById('utm-full-preview');
+  if(!base && !source && !medium && !campaign && !content){
+    fullEl.textContent='— fill in the base URL and parameters above —';
+    fullEl.className='utm-full-url';
+    return;
+  }
+  const params=[];
+  if(source)   params.push('utm_source='+encodeURIComponent(source));
+  if(medium)   params.push('utm_medium='+encodeURIComponent(medium));
+  if(campaign) params.push('utm_campaign='+encodeURIComponent(campaign));
+  if(content)  params.push('utm_content='+encodeURIComponent(content));
+  const separator = base.includes('?') ? '&' : '?';
+  fullEl.textContent = base + (params.length ? separator + params.join('&') : '');
+  fullEl.className = 'utm-full-url has-url';
+}
+
+function copyUtmFull(){
+  const el=document.getElementById('utm-full-preview');
+  const text=el.textContent;
+  if(!text || text.startsWith('—')){ toast('Build a URL first.'); return; }
+  const btn=document.getElementById('btn-copy-utm');
+  copyText(text, btn, 'Copy full URL', '✓ Copied!');
+  toast('Full UTM URL copied ✓');
+}
+
+function addUtmToLog(){
+  const el=document.getElementById('utm-full-preview');
+  const text=el.textContent;
+  if(!text || text.startsWith('—')){ toast('Nothing to add — fill in parameters first.'); return; }
+  const now=new Date();
+  const entry={id:Date.now(),taxonomy:text,schema:'utm',time:now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),date:now.toLocaleDateString('en-CA'),synced:false};
+  log.unshift(entry);
+  saveLog();
+  renderLog();
+  toast('UTM URL added to log ✓');
+}
+
+function clearUtm(){
+  ['utm-base-url','utm-campaign-name','utm-creator','utm-hook'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['utm-source','utm-medium','utm-campaign-funnel','utm-campaign-obj','utm-asset-type','utm-content-type'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  updateUtmPreview();
 }
 
 // ── INIT ──
